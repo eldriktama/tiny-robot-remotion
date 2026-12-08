@@ -104,12 +104,13 @@ Original cinematic family-friendly 2.5D animated adventure, polished rounded rob
 - 00:29: short mysterious series end chord.
 
 ### Production checklist
-- [ ] Build TIKO from reusable separated SVG layers / puppet parts.
-- [ ] Create expression states: curious, sarcastic, shocked, nervous, brave.
-- [ ] Build planet with rotating surface layers and a rigged giant eye.
-- [ ] Animate eye opening and blink; add glow and subtle terrain pulse.
-- [ ] Sync dialogue, captions, music and SFX to the cue sheet.
-- [ ] Render 1080 × 1920, 30 fps, 900 frames, H.264 MP4.
-- [ ] Review on a phone screen for legibility, pacing, audio balance and character consistency.
+- [x] Build TIKO as a reusable SVG puppet component with body, limbs, visor, antenna and satchel.
+- [x] Implement expression / acting states: curious, shocked, nervous and walking reactions.
+- [x] Build the planet with layered surface shapes and an animated giant eye / eyelid reveal.
+- [x] Animate the eye opening, TIKO's recoil and floating particles.
+- [x] Generate a 30-second original synthetic score with timed sound-effect accents; captions are embedded in the composition.
+- [x] Render 1080 × 1920, 30 fps, 900 frames, H.264 MP4 through GitHub Actions.
+- [ ] Integrate recorded character dialogue and the planet voice into the final MP4.
+- [ ] Review the downloaded MP4 on a phone for legibility, pacing, audio balance and character consistency.
 
-**Production status:** character design direction and episode script/storyboard locked. The accompanying generated character sheet is a visual concept reference; it has not yet been rigged or rendered into the Remotion project. The existing Tiny Robot Earth render is not Episode 01. Episode 01 implementation and render remain pending.
+**Production status:** Episode 01 has been implemented and successfully rendered by GitHub Actions. The MP4 is available as the `dimensi-kecil-episode-01` workflow artifact. The current render contains the generated music / SFX bed and on-screen dialogue captions, but not yet the spoken character dialogue. A TIKO voice preview has been generated separately for review; it has not been integrated into the MP4. The project is a handcrafted 2.5D SVG puppet animation, not true 3D. Phone-screen quality control remains pending.
