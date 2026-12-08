@@ -1,4 +1,4 @@
-name: Render Tiny Robot video
+name: Render DIMENSI KECIL Episode 01
 
 on:
   push:
@@ -11,7 +11,7 @@ permissions:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -21,16 +21,16 @@ jobs:
           node-version: 20
       - name: Install dependencies
         run: npm install
-      - name: Generate frame-synced soundtrack and Foley
+      - name: Generate episode soundtrack
         run: python scripts/generate_soundtrack.py
       - name: TypeScript validation
         run: npm run typecheck
-      - name: Render MP4
+      - name: Render Episode 01 MP4
         run: npm run render -- --codec=h264
       - name: Upload MP4
         uses: actions/upload-artifact@v4
         with:
-          name: tiny-robot-earth-video
-          path: out/tiny-robot-earth.mp4
+          name: dimensi-kecil-episode-01
+          path: out/dimensi-kecil-episode-01.mp4
           if-no-files-found: error
           retention-days: 7
