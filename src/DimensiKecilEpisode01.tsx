@@ -50,7 +50,7 @@ const Tiko:React.FC<{f:number;x:number;y:number;scale?:number;pose:string}> = ({
 };
 
 const Planet:React.FC<{f:number;eye:boolean}> = ({f,eye})=>{
- const lid=eye?C(f,460,510):0;
+ const lid=eye?C(f,2220,2310):0;
  return <g transform="translate(550 790)">
   <circle r="305" fill="#75eaff" opacity=".18" filter="url(#glow)"/>
   <circle r="270" fill="url(#planet)" stroke="#b7f4ff" strokeWidth="8"/>
@@ -69,53 +69,70 @@ const Planet:React.FC<{f:number;eye:boolean}> = ({f,eye})=>{
 const Starfield:React.FC<{f:number}>=({f})=><g>{Array.from({length:85},(_,i)=><circle key={i} cx={(i*193+f*(.25+i%4*.1))%1080} cy={(i*317)%1920} r={1.5+i%3} fill="#e9fbff" opacity={.25+.6*(.5+.5*pulse(f+i,50))}/>)}</g>;
 
 const captions=[
- {a:0,b:120,who:'TIKO',line:'Lho? Planet baru? Ini jelas nggak ada di peta… atau petanya yang malas update?'},
- {a:120,b:270,who:'TIKO',line:'Halo? Ada penghuni? Kurir paket? Siapa saja?'},
- {a:270,b:450,who:'TIKO',line:'Hening banget. Jangan-jangan planet ini belum bayar Wi-Fi.'},
- {a:450,b:630,who:'TIKO',line:'Oke. Ralat. Planetnya… PUNYA MATA?!'},
- {a:630,b:780,who:'PLANET',line:'Akhirnya… ada yang menemukanku.'},
- {a:780,b:900,who:'TIKO',line:'Bagus. Aku baru datang, sudah ditatap masa depan.'}
+ {a:0,b:360,who:'TIKO',line:'Halo, para penjelajah dimensi! Selamat datang kembali di kapal kecilku.'},
+ {a:360,b:720,who:'TIKO',line:'Tempat di mana teknologi canggih bertemu dengan keputusan-keputusan bodoh. Namaku TIKO!'},
+ {a:720,b:1050,who:'TIKO',line:'Robot penjelajah, pencari masalah profesional, dan satu-satunya kru yang belum pernah dapat kenaikan gaji.'},
+ {a:1050,b:1410,who:'TIKO',line:'Lho? Ada planet di sini? Ini tidak ada di peta. Planet ilegal?'},
+ {a:1410,b:1770,who:'TIKO',line:'Halo! Ada penghuni? Kurir paket? Petugas keamanan?'},
+ {a:1770,b:2130,who:'TIKO',line:'Jangan-jangan galaksinya belum bayar biaya administrasi?'},
+ {a:2130,b:2490,who:'TIKO',line:'WOI! PLANETNYA PUNYA MATA!'},
+ {a:2490,b:2850,who:'PLANET',line:'Akhirnya... Ada yang menemukanku...'},
+ {a:2850,b:3210,who:'TIKO',line:'Aku bahkan belum sarapan. Kalau planet ini minta nomor rekening, kita langsung pulang.'},
+ {a:3210,b:3580,who:'TIKO',line:'Kalau menemukan planet yang punya mata, sapa dulu. Tapi jangan terlalu dekat. Kita tidak tahu dia sudah sikat gigi atau belum!'}
 ];
 
 export const DimensiKecilEpisode01:React.FC=()=>{
  const f=useCurrentFrame();
- const scene=f<120?0:f<270?1:f<450?2:f<630?3:f<780?4:5;
- const opacity=interpolate(f,[0,8,892,899],[0,1,1,0],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
- const tikoX=scene===0?S(f,0,119,280,380):scene===1?S(f,120,269,380,485):scene===2?S(f,270,449,485,425):scene===3?460:scene===4?S(f,630,779,460,400):S(f,780,899,400,455);
- const tikoY=scene===0?1100+Math.sin(f*.1)*22:scene===1?1080:scene===2?1120:scene===3?1130:scene===4?1120:1120;
- const pose=scene===3?'shock':scene===4?'nervous':scene===2?'curious':scene===1?'curious':scene===5?'nervous':'walk';
+ const scene=f<360?0:f<720?1:f<1050?2:f<1410?3:f<1770?4:f<2130?5:f<2490?6:f<2850?7:f<3210?8:9;
+ const opacity=interpolate(f,[0,10,3570,3579],[0,1,1,0],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
+ const tikoX=scene<2?S(f,0,719,260,390):scene<4?S(f,720,1409,390,490):scene<6?450:scene<8?S(f,2130,2849,450,380):S(f,2850,3579,380,470);
+ const tikoY=scene<2?1090+Math.sin(f*.1)*22:scene<4?1080:scene<6?1120:scene<8?1120:1100;
+ const pose=scene===6?'shock':scene===7?'nervous':scene===5?'curious':scene===4?'walk':scene===8?'nervous':scene===9?'curious':'walk';
  const current=captions.find(c=>f>=c.a&&f<c.b)!;
- const capIn=C(f,current.a,current.a+10),capOut=1-C(f,current.b-10,current.b);
+ const capIn=C(f,current.a,current.a+18),capOut=1-C(f,current.b-18,current.b);
+ const eyeReveal=scene===6||scene===7;
+ const scanPulse=scene>=3&&scene<=5;
+ const impact=f>=2220&&f<2260;
+ const shake=impact?Math.sin(f*2.4)*9:0;
  return <AbsoluteFill style={{background:'#07152e',opacity,overflow:'hidden'}}>
-  <Audio src={staticFile('episode01-soundtrack.wav')} volume={0.8}/>
+  <Audio src={staticFile('episode01-voice.wav')} volume={1}/>
+  <Audio src={staticFile('episode01-soundtrack.wav')} volume={0.48}/>
   <svg width="100%" height="100%" viewBox="0 0 1080 1920" style={{position:'absolute',inset:0}}>
    <defs>
     <linearGradient id="space" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#06132c"/><stop offset=".65" stopColor="#123d65"/><stop offset="1" stopColor="#386f89"/></linearGradient>
     <linearGradient id="planet" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#8af1f2"/><stop offset=".5" stopColor="#2389c2"/><stop offset="1" stopColor="#092c69"/></linearGradient>
     <radialGradient id="glow"><stop stopColor="#85f5ff" stopOpacity=".7"/><stop offset="1" stopColor="#85f5ff" stopOpacity="0"/></radialGradient>
     <filter id="glow"><feGaussianBlur stdDeviation="22"/></filter>
+    <linearGradient id="scan" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#78f5ef" stopOpacity="0"/><stop offset=".5" stopColor="#78f5ef" stopOpacity=".7"/><stop offset="1" stopColor="#78f5ef" stopOpacity="0"/></linearGradient>
    </defs>
    <rect width="1080" height="1920" fill="url(#space)"/>
-   <Starfield f={f}/>
-   {scene<3&&<g opacity={scene===0?1:.4}>
-    <rect x="65" y="380" width="300" height="180" rx="22" fill="#082947" stroke="#65dfe9" strokeWidth="4" opacity=".75"/>
-    <path d="M100 430 H320 M100 470 H280 M100 510 H300" stroke="#58d9e6" strokeWidth="5" opacity=".5"/>
-    <circle cx={190+Math.sin(f*.1)*15} cy="470" r="8" fill="#ffd16b"/>
-   </g>}
-   {scene<4&&<g transform={`translate(${S(f,0,500,790,620)} ${S(f,0,500,720,790)}) scale(${S(f,0,500,.68,1)})`}><Planet f={f} eye={false}/></g>}
-   {scene>=4&&<g><Planet f={f} eye={true}/></g>}
-   {scene===2&&<g opacity={C(f,300,420)}><circle cx="620" cy="790" r={10+f%30} fill="none" stroke="#a8f5f4" strokeWidth="5" opacity=".5"/></g>}
-   {scene>=3&&scene<=4&&<g opacity={C(f,450,485)}><path d="M120 810 Q540 650 960 810" stroke="#b9f8ff" strokeWidth="5" fill="none" opacity=".25"/></g>}
-   <Tiko f={f} x={tikoX} y={tikoY} scale={scene===0?.9:1} pose={pose}/>
-   {scene===3&&<g opacity={C(f,450,480)}><path d="M400 1000 L330 930 M520 1000 L590 930" stroke="#fff3c4" strokeWidth="8" strokeLinecap="round"/></g>}
-   {scene>=4&&<g>{Array.from({length:18},(_,i)=><circle key={i} cx={(i*181+f*1.7)%1080} cy={(i*113+f*.9)%1920} r={2+i%4} fill="#bffaff" opacity=".5"/>)}</g>}
+   <g transform={`translate(${shake} 0)`}>
+    <Starfield f={f}/>
+    <g opacity={scene<3?1:.35} transform={`translate(${Math.sin(f*.012)*22} ${Math.cos(f*.009)*14})`}>
+     {Array.from({length:7},(_,i)=><ellipse key={i} cx={160+i*150} cy={330+(i%3)*95} rx={95+i%3*24} ry={38+i%2*22} fill="#5bd8e8" opacity={.035+i%3*.018} filter="url(#glow)"/>)}
+    </g>
+    {scene<6&&<g opacity={scene<2?1:.55}>
+     <rect x="65" y="380" width="300" height="180" rx="22" fill="#082947" stroke="#65dfe9" strokeWidth="4" opacity=".75"/>
+     <path d="M100 430 H320 M100 470 H280 M100 510 H300" stroke="#58d9e6" strokeWidth="5" opacity=".5"/>
+     <circle cx={190+Math.sin(f*.1)*15} cy="470" r="8" fill="#ffd16b"/>
+     <path d={`M65 ${380+(f%360)*.5} H365`} stroke="url(#scan)" strokeWidth="10" opacity={scanPulse?.8:.2}/>
+     <circle cx="215" cy="470" r={42+Math.sin(f*.12)*5} fill="none" stroke="#6cf4ee" strokeWidth="3" strokeDasharray="12 10" opacity={scanPulse?.8:.25}/>
+    </g>}
+    {scene<7&&<g transform={`translate(${S(f,0,2100,820,610)} ${S(f,0,2100,720,790)}) scale(${S(f,0,2100,.58,1)})`}><Planet f={f} eye={false}/></g>}
+    {eyeReveal&&<g><Planet f={f} eye={true}/><ellipse cx="550" cy="805" rx={300+Math.sin(f*.08)*10} ry={310+Math.cos(f*.08)*8} fill="none" stroke="#9af8ff" strokeWidth="5" opacity={.35+.2*Math.sin(f*.1)}/></g>}
+    {scanPulse&&<g opacity={.65}><circle cx="550" cy="790" r={220+(f%60)*2} fill="none" stroke="#8cf7f4" strokeWidth="4" strokeDasharray="18 20"/><path d={`M250 ${790+(f%300)} H850`} stroke="#a4ffff" strokeWidth="4" opacity=".5"/></g>}
+    {scene===6&&<g opacity={C(f,2130,2250)}>{Array.from({length:32},(_,i)=><circle key={i} cx={550+Math.cos(i*2.4)*(170+(f%16)*5)} cy={805+Math.sin(i*2.4)*(100+(f%16)*4)} r={2+i%5} fill="#d5ffff"/> )}</g>}
+    <Tiko f={f} x={tikoX} y={tikoY} scale={scene<2?.9:1} pose={pose}/>
+    {scene===6&&<g opacity={C(f,2160,2230)}><path d="M400 1000 L330 930 M520 1000 L590 930" stroke="#fff3c4" strokeWidth="8" strokeLinecap="round"/></g>}
+    {scene>=7&&<g>{Array.from({length:22},(_,i)=><circle key={i} cx={(i*181+f*1.7)%1080} cy={(i*113+f*.9)%1920} r={2+i%4} fill="#bffaff" opacity=".5"/>)}</g>}
+   </g>
   </svg>
-  {f<120&&<div style={{position:'absolute',top:120,left:45,right:45,textAlign:'center',color:'white',font:'900 48px Arial',textShadow:'0 5px 18px #06132c'}}>DIMENSI KECIL <span style={{color:'#8df3ee'}}>• 01</span></div>}
+  {f<720&&<div style={{position:'absolute',top:120,left:45,right:45,textAlign:'center',color:'white',font:'900 48px Arial',textShadow:'0 5px 18px #06132c'}}>DIMENSI KECIL <span style={{color:'#8df3ee'}}>• 01</span></div>}
   <div style={{position:'absolute',left:48,right:48,bottom:145,opacity:capIn*capOut,background:'rgba(4,20,39,.82)',border:'2px solid rgba(139,240,236,.7)',borderRadius:28,padding:'24px 28px',textAlign:'center',boxShadow:'0 10px 40px rgba(0,0,0,.3)'}}>
    <div style={{font:'900 24px Arial',letterSpacing:3,color:current.who==='PLANET'?'#ffca7b':'#79f0e8',marginBottom:12}}>{current.who}</div>
    <div style={{font:'700 34px Arial',lineHeight:1.25,color:'#fff',textShadow:'0 2px 8px #000'}}>{current.line}</div>
   </div>
-  {f>=870&&<div style={{position:'absolute',top:760,left:0,right:0,textAlign:'center',font:'900 72px Arial',color:'#fff',textShadow:'0 5px 25px #001'}}><div style={{fontSize:34,letterSpacing:9,color:'#8af1e9'}}>SERIAL ANTOLOGI</div>DIMENSI KECIL</div>}
-  <div style={{position:'absolute',bottom:48,left:55,right:55,height:7,background:'rgba(255,255,255,.25)',borderRadius:9}}><div style={{height:'100%',width:`${f/899*100}%`,background:'#80f1e9',borderRadius:9}}/></div>
+  {f>=3330&&<div style={{position:'absolute',top:760,left:0,right:0,textAlign:'center',font:'900 72px Arial',color:'#fff',textShadow:'0 5px 25px #001'}}><div style={{fontSize:34,letterSpacing:9,color:'#8af1e9'}}>SERIAL ANTOLOGI</div>DIMENSI KECIL</div>}
+  <div style={{position:'absolute',bottom:48,left:55,right:55,height:7,background:'rgba(255,255,255,.25)',borderRadius:9}}><div style={{height:'100%',width={`${f/3579*100}%`},background:'#80f1e9',borderRadius:9}}/></div>
  </AbsoluteFill>;
 };
