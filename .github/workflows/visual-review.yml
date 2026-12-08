@@ -2,6 +2,11 @@ name: Build Episode 01 Visual Review Sheet
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/visual-review.yml'
+      - 'hasilrender/episode-01.mp4'
 
 permissions:
   contents: write
