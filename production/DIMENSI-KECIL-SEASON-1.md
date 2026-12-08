@@ -8,7 +8,7 @@ Version 1.0 — 9 December 2026
 **Season 1:** 5 standalone stories connected by one recurring host-character  
 **Host:** TIKO  
 **Language:** Indonesian  
-**Episode target:** 30 seconds (900 frames at 30 fps), 9:16, 1080 × 1920  
+**Episode target:** minimum 60 seconds; final duration follows the recorded performance (30 fps), 9:16, 1080 × 1920  
 **Production approach:** Remotion with a reusable 2.5D puppet rig, layered environments, camera moves, particles, typography, music and synchronized sound effects.
 
 Each episode is a self-contained story in a different world. TIKO physically enters the story, meets its inhabitants and experiences its central conflict. He introduces the mystery and gives a short, witty closing reaction. Avoid requiring viewers to watch previous episodes.
@@ -77,6 +77,8 @@ Original cinematic family-friendly 2.5D animated adventure, polished rounded rob
 
 ### Timed script and storyboard
 
+*The 30-second timing below is an early animatic outline only. It is superseded by the user's recorded performance; the final episode must be at least 60 seconds and must be timed to the uploaded dialogue, including natural pauses and reactions.*
+
 | Time | Shot / camera | Visual action | Dialogue / sound |
 |---|---|---|---|
 | 00:00–00:04 | Extreme wide; slow push-in | TIKO floats beside a holographic star map. One blank coordinate blinks, then a tiny planet pops into view. | TIKO: “Lho? Planet baru? Ini jelas nggak ada di peta… atau petanya yang malas update?” SFX: radar ping, pop. |
@@ -110,7 +112,8 @@ Original cinematic family-friendly 2.5D animated adventure, polished rounded rob
 - [x] Animate the eye opening, TIKO's recoil and floating particles.
 - [x] Generate a 30-second original synthetic score with timed sound-effect accents; captions are embedded in the composition.
 - [x] Render 1080 × 1920, 30 fps, 900 frames, H.264 MP4 through GitHub Actions.
-- [ ] Integrate recorded character dialogue and the planet voice into the final MP4.
+- [ ] Analyze and time the user's uploaded 1:59.34 WAV recording; confirm which lines/voices it contains before assigning dialogue to characters.
+- [ ] Extend the composition to at least 60 seconds and integrate the recorded dialogue into the final MP4.
 - [ ] Review the downloaded MP4 on a phone for legibility, pacing, audio balance and character consistency.
 
-**Production status:** Episode 01 has been implemented and successfully rendered by GitHub Actions. The MP4 is available as the `dimensi-kecil-episode-01` workflow artifact. The current render contains the generated music / SFX bed and on-screen dialogue captions, but not yet the spoken character dialogue. A TIKO voice preview has been generated separately for review; it has not been integrated into the MP4. The project is a handcrafted 2.5D SVG puppet animation, not true 3D. Phone-screen quality control remains pending.
+**Production status:** The earlier 30-second animatic was successfully rendered by GitHub Actions, but it is not the final episode under the updated minimum-60-second requirement. A user-recorded WAV file of 1:59.34 has now been received. Dialogue/voice assignment and detailed timing still need to be verified before extending the animation and rendering the final MP4. The project is a handcrafted 2.5D SVG puppet animation, not true 3D. Phone-screen quality control remains pending.
