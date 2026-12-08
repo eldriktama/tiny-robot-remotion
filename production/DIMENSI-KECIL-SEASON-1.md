@@ -88,6 +88,43 @@ Original cinematic family-friendly 2.5D animated adventure, polished rounded rob
 | 00:21–00:26 | Close-up TIKO; slight handheld shake | TIKO hides behind his tiny map tablet, peeks over it, then tries to look brave. | VOICE OF PLANET (deep, gentle): “Akhirnya… ada yang menemukanku.” SFX: airy resonant whisper. |
 | 00:26–00:30 | Two-shot / pull back; end sting | TIKO slowly lowers the tablet and looks directly at camera. The planet's eye blinks once. Cut to series title. | TIKO: “Bagus. Aku baru datang, sudah ditatap masa depan.” MUSIC: comedic sting into mysterious end chord. |
 
+
+### Sound design and visual-effects direction — final recorded cut
+
+The final cut must follow the supplied voice recording (119.34 seconds) and preserve the user's performance, pauses and delivery. Do not squeeze it into the old 30-second animatic. Build a new shot/timing sheet from the recording first; target the full performance unless an edit is explicitly approved.
+
+**Dialogue-first mix**
+- Keep TIKO and Planet dialogue clearly in front at all times.
+- Duck music automatically under speech; bring it up in silent gaps and transitions.
+- Use short, readable SFX accents; never stack loud impacts over important words.
+- Preserve the dramatic micro-silence before the planet's eye reveal and after its first line.
+- Add subtitles/captions that follow the actual recorded timing, not the old placeholder caption timings.
+
+**Required visual effects and motion**
+- Space: multi-plane starfield parallax, drifting nebula haze, subtle lens bloom, occasional shooting stars and tiny distant ships/satellites.
+- Navigation map: holographic scan sweep, pulsing target reticle, animated coordinates, map glitch when the unknown planet is detected, floating UI particles.
+- TIKO's movement: visible walk/hover cycle, foot/hand anticipation, body follow-through, antenna wobble, satchel lag, blinks and eye-direction changes; reactions must have anticipation, key pose and settle.
+- Planet approach: layered atmosphere, rotating surface/cloud bands, orbiting debris, moving shadows and a travelling ground pulse that signals something alive beneath the crust.
+- Eye reveal: surface bulge and cracking light seams, eyelid emergence, slow opening, pupil tracking TIKO, a strong but controlled camera push-in, brief impact shake, light flash and particle burst. The eye must feel integrated into the planet surface, not pasted on.
+- Planet voice: subtle environmental vibration, expanding air/ripple rings, drifting dust and a restrained glow pulse synchronized to the line.
+- Comedy beats: quick reaction snap, tiny recoil, held expression after punchlines, one or two restrained graphic accents (not constant meme effects).
+- Ending: cinematic pull-back, eye blink, title reveal with glow/particle accents, clean readable hold and a short final audio sting.
+
+**Audio palette**
+- Radar pings and soft interface ticks for discovery.
+- Gentle thruster whooshes and movement foley as TIKO travels.
+- Low organic sub pulse / distant rumble as the planet stirs.
+- Rising tonal tension into the eye reveal; one cinematic bass impact followed by a deliberate short silence.
+- Warm, spacious, slightly resonant Planet voice treatment; keep it intelligible.
+- Light comedic percussion/stingers for TIKO's sarcastic reactions.
+- Original underscore that evolves from curious exploration to mystery, tension, then playful resolution.
+
+**Quality bar**
+- No static slideshow or zoom-only animation: every shot needs purposeful character acting, environmental motion or camera movement.
+- Use layered 2.5D depth, parallax, shadows, atmospheric particles and motivated lighting. Keep TIKO's model, palette and proportions locked.
+- Effects should support story beats and character performance, not compete with them.
+- Final export: 1080 × 1920, 9:16, 30 fps, H.264 MP4; check dialogue intelligibility and subtitle safe areas on a phone.
+
 ### Performance notes
 - TIKO must be physically present in every shot; his reactions drive the comedy.
 - Keep the first spoken hook within the first 1.5 seconds.
@@ -112,8 +149,9 @@ Original cinematic family-friendly 2.5D animated adventure, polished rounded rob
 - [x] Animate the eye opening, TIKO's recoil and floating particles.
 - [x] Generate a 30-second original synthetic score with timed sound-effect accents; captions are embedded in the composition.
 - [x] Render 1080 × 1920, 30 fps, 900 frames, H.264 MP4 through GitHub Actions.
-- [ ] Analyze and time the user's uploaded 1:59.34 WAV recording; confirm which lines/voices it contains before assigning dialogue to characters.
+- [x] Confirm the user's uploaded WAV duration: 1:59.34; user confirms it contains the supplied script in sequence, including the Planet voice section.
+- [ ] Import the original WAV into the render pipeline and map exact dialogue/pauses to the shot timeline.
 - [ ] Extend the composition to at least 60 seconds and integrate the recorded dialogue into the final MP4.
 - [ ] Review the downloaded MP4 on a phone for legibility, pacing, audio balance and character consistency.
 
-**Production status:** The earlier 30-second animatic was successfully rendered by GitHub Actions, but it is not the final episode under the updated minimum-60-second requirement. A user-recorded WAV file of 1:59.34 has now been received. Dialogue/voice assignment and detailed timing still need to be verified before extending the animation and rendering the final MP4. The project is a handcrafted 2.5D SVG puppet animation, not true 3D. Phone-screen quality control remains pending.
+**Production status:** The earlier 30-second animatic was successfully rendered by GitHub Actions, but it is not the final episode under the updated minimum-60-second requirement. A user-recorded WAV file of 1:59.34 has now been received. The user confirms the 1:59.34 recording follows the supplied script in order, including the Planet voice section. Detailed waveform/dialogue timing and importing the original WAV into the render pipeline are still pending; the visual-effects and sound-design direction is now documented. The project is a handcrafted 2.5D SVG puppet animation, not true 3D. Phone-screen quality control remains pending.
