@@ -7,11 +7,11 @@ const pulse=(f:number,n:number)=>Math.sin(f*2*Math.PI/n);
 
 const Tiko:React.FC<{f:number;x:number;y:number;scale?:number;pose:string}> = ({f,x,y,scale=1,pose})=>{
  const blink=(f%137<5 || (f+17)%191<4);
- const shock=pose==='shock', curious=pose==='curious', nervous=pose==='nervous', walk=pose==='walk';
- const bob=walk?Math.abs(pulse(f,12))*9:Math.sin(f*.12)*5;
- const arm=shock?-48:curious?-28:nervous?34:walk?Math.sin(f*.52)*24:-8;
- const eyeH=blink?3:shock?23:curious?18:15;
- const gaze=curious?7:0;
+ const shock=pose==='shock', curious=pose==='curious', nervous=pose==='nervous', walk=pose==='walk', scan=pose==='scan', brace=pose==='brace', point=pose==='point';
+ const bob=walk?Math.abs(pulse(f,12))*9:brace?Math.sin(f*.28)*10:scan?Math.sin(f*.18)*3:Math.sin(f*.12)*5;
+ const arm=shock?-48:curious?-28:nervous?34:scan?-62:brace?52:point?-72:walk?Math.sin(f*.52)*24:-8;
+ const eyeH=blink?3:shock?23:curious?18:nervous?12:15;
+ const gaze=curious?7:point?12:scan?-9:0;
  return <g transform={`translate(${x} ${y+bob}) scale(${scale})`}>
   <ellipse cx="0" cy="250" rx="96" ry="18" fill="#10253a" opacity=".24"/>
   <g transform={`rotate(${walk?pulse(f,12)*3:shock?-7:0} 0 90)`}>
@@ -68,6 +68,64 @@ const Planet:React.FC<{f:number;eye:boolean}> = ({f,eye})=>{
 
 const Starfield:React.FC<{f:number}>=({f})=><g>{Array.from({length:85},(_,i)=><circle key={i} cx={(i*193+f*(.25+i%4*.1))%1080} cy={(i*317)%1920} r={1.5+i%3} fill="#e9fbff" opacity={.25+.6*(.5+.5*pulse(f+i,50))}/>)}</g>;
 
+
+const Environment:React.FC<{f:number;scene:number}>=({f,scene})=>{
+ const drift=(f*.22)%1080;
+ const ground=scene>=3;
+ return <g>
+  {scene<3&&<g>
+   <path d="M0 0 H1080 V1920 H0Z" fill={scene===0?"#07172c":"#102d4c"} opacity=".18"/>
+   <path d="M0 0 Q540 190 1080 0 V1920 Q540 1680 0 1920Z" fill="none" stroke="#6de7ef" strokeWidth="28" opacity={scene===0?".38":".16"}/>
+   <path d="M-40 1260 Q540 1100 1120 1260 V1920 H-40Z" fill="#091d35" stroke="#4cc8d4" strokeWidth="8" opacity=".9"/>
+   <path d="M60 1350 L250 1300 420 1350 M660 1350 L830 1300 1020 1350" stroke="#62e4e8" strokeWidth="7" fill="none" opacity=".55"/>
+   <rect x="80" y="1440" width="250" height="130" rx="24" fill="#092c47" stroke="#5ee8eb" strokeWidth="6"/>
+   <rect x="750" y="1440" width="250" height="130" rx="24" fill="#092c47" stroke="#5ee8eb" strokeWidth="6"/>
+   {Array.from({length:6},(_,i)=><circle key={i} cx={125+i*34} cy={1495+(i%2)*28} r="8" fill={i%2?"#ffb94f":"#62f5e9"} opacity={.5+.4*Math.sin(f*.1+i)}/>)}
+   <path d="M0 1710 Q540 1640 1080 1710 V1920 H0Z" fill="#06182d" opacity=".9"/>
+   <path d="M0 1730 Q540 1660 1080 1730" stroke="#65e9ec" strokeWidth="5" fill="none" opacity=".5"/>
+  </g>}
+  {ground&&<g>
+   <path d="M0 1050 Q170 900 330 1030 T670 990 T1080 950 V1920 H0Z" fill={scene>=6?"#101d3c":"#173f58"}/>
+   <path d="M0 1170 L170 930 300 1110 470 850 640 1110 830 900 1080 1120 V1920 H0Z" fill="#24556b" opacity=".72"/>
+   <path d="M0 1330 Q240 1180 470 1320 T920 1280 T1080 1320 V1920 H0Z" fill="#102f49"/>
+   <path d="M0 1540 Q230 1470 470 1530 T1080 1500 V1920 H0Z" fill="#0b263d"/>
+   {Array.from({length:13},(_,i)=>{
+    const x=((i*173-drift+1300)%1260)-90;
+    const h=55+(i*37)%95;
+    return <g key={i} transform={`translate(${x} ${1410+(i%4)*62})`}>
+     <path d={`M0 0 Q-28 -${h*.45} -8 -${h} Q8 -${h*.45} 0 0`} fill={i%2?"#54c99d":"#7be7c6"} opacity=".72"/>
+     <circle cx="0" cy={-h} r="9" fill="#b8fff0" opacity={.55+.35*Math.sin(f*.09+i)}/>
+    </g>;
+   })}
+   {Array.from({length:8},(_,i)=>{
+    const x=((i*211+drift*.55)%1260)-90;
+    return <g key={i} transform={`translate(${x} ${1120+(i%3)*95})`} opacity=".8">
+     <path d="M-42 18 L-18 -35 22 -43 49 8 20 37Z" fill={i%2?"#547d8a":"#355f78"} stroke="#9ce9e8" strokeWidth="4"/>
+     <path d="M-14 -25 L20 -32" stroke="#d3ffff" strokeWidth="5" opacity=".4"/>
+    </g>;
+   })}
+   <path d="M0 1660 Q250 1590 540 1650 T1080 1610" stroke="#64dfd1" strokeWidth="5" fill="none" opacity=".22"/>
+  </g>}
+  {scene===1&&<g opacity=".7">
+   <circle cx="870" cy="420" r="95" fill="#9be9ff" opacity=".12"/>
+   <circle cx="870" cy="420" r="64" fill="none" stroke="#9be9ff" strokeWidth="4" strokeDasharray="9 14"/>
+   <path d="M650 520 Q820 450 990 530" stroke="#9be9ff" strokeWidth="4" fill="none"/>
+  </g>}
+  {scene===2&&<g opacity=".6">
+   {Array.from({length:12},(_,i)=><path key={i} d={`M${i*100} 0 L${i*100-170} 700`} stroke="#91f8ff" strokeWidth="3" opacity={.2+.25*Math.sin(f*.2+i)}/>)}
+   <path d={`M0 ${760+Math.sin(f*.1)*18} Q540 690 1080 760`} stroke="#b4ffff" strokeWidth="6" fill="none" opacity=".45"/>
+  </g>}
+  {scene>=3&&scene<=5&&<g opacity=".7">
+   <circle cx="820" cy="690" r={120+Math.sin(f*.07)*8} fill="none" stroke="#83f6e7" strokeWidth="4" strokeDasharray="12 20"/>
+   <path d={`M700 690 Q820 ${580+Math.sin(f*.06)*15} 940 690 Q820 800 700 690Z`} fill="#7cf0d5" opacity=".08"/>
+  </g>}
+  {scene>=6&&<g opacity=".5">
+   <path d={`M0 700 Q540 ${640+Math.sin(f*.04)*25} 1080 700`} stroke="#9ffbff" strokeWidth="5" fill="none"/>
+   <circle cx="540" cy="790" r={370+Math.sin(f*.06)*14} fill="none" stroke="#9ffbff" strokeWidth="3" strokeDasharray="22 28"/>
+  </g>}
+ </g>;
+};
+
 const captions=[
  {a:0,b:360,who:'TIKO',line:'Halo, para penjelajah dimensi! Selamat datang kembali di kapal kecilku.'},
  {a:360,b:720,who:'TIKO',line:'Tempat di mana teknologi canggih bertemu dengan keputusan-keputusan bodoh. Namaku TIKO!'},
@@ -87,7 +145,7 @@ export const DimensiKecilEpisode01:React.FC=()=>{
  const opacity=interpolate(f,[0,10,3570,3579],[0,1,1,0],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
  const tikoX=scene<2?S(f,0,719,260,390):scene<4?S(f,720,1409,390,490):scene<6?450:scene<8?S(f,2130,2849,450,380):S(f,2850,3579,380,470);
  const tikoY=scene<2?1090+Math.sin(f*.1)*22:scene<4?1080:scene<6?1120:scene<8?1120:1100;
- const pose=scene===6?'shock':scene===7?'nervous':scene===5?'curious':scene===4?'walk':scene===8?'nervous':scene===9?'curious':'walk';
+ const pose=scene===6?'shock':scene===7?'nervous':scene===5?'curious':scene===4?'walk':scene===8?'nervous':scene===9?'curious':scene===3?'scan':scene===2?'brace':scene===1?'point':'walk';
  const current=captions.find(c=>f>=c.a&&f<c.b)!;
  const capIn=C(f,current.a,current.a+18),capOut=1-C(f,current.b-18,current.b);
  const eyeReveal=scene===6||scene===7;
@@ -107,7 +165,7 @@ export const DimensiKecilEpisode01:React.FC=()=>{
    </defs>
    <rect width="1080" height="1920" fill="url(#space)"/>
    <g transform={`translate(${shake} 0)`}>
-    <Starfield f={f}/>
+    <Environment f={f} scene={scene}/><Starfield f={f}/>
     <g opacity={scene<3?1:.35} transform={`translate(${Math.sin(f*.012)*22} ${Math.cos(f*.009)*14})`}>
      {Array.from({length:7},(_,i)=><ellipse key={i} cx={160+i*150} cy={330+(i%3)*95} rx={95+i%3*24} ry={38+i%2*22} fill="#5bd8e8" opacity={.035+i%3*.018} filter="url(#glow)"/>)}
     </g>
