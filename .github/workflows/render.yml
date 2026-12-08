@@ -3,6 +3,9 @@ name: Render DIMENSI KECIL Episode 01
 on:
   push:
     branches: [main]
+    paths:
+      - 'public/episode01-voice.wav'
+      - '.github/workflows/render.yml'
   workflow_dispatch:
 
 permissions:
@@ -21,6 +24,8 @@ jobs:
           node-version: 20
       - name: Install dependencies
         run: npm install
+      - name: Verify recorded dialogue file
+        run: test -s public/episode01-voice.wav
       - name: Generate episode soundtrack
         run: python scripts/generate_soundtrack.py
       - name: TypeScript validation
@@ -33,4 +38,4 @@ jobs:
           name: dimensi-kecil-episode-01
           path: out/dimensi-kecil-episode-01.mp4
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 14
