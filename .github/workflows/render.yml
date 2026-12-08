@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - 'public/episode01-voice.wav'
+      - 'src/**'
+      - 'scripts/**'
       - '.github/workflows/render.yml'
   workflow_dispatch:
 
@@ -24,12 +26,12 @@ jobs:
           node-version: 20
       - name: Install dependencies
         run: npm install
-      - name: Verify recorded dialogue file
-        run: test -s public/episode01-voice.wav
       - name: Generate episode soundtrack
         run: python scripts/generate_soundtrack.py
       - name: TypeScript validation
         run: npm run typecheck
+      - name: Verify recorded dialogue file
+        run: test -s public/episode01-voice.wav
       - name: Render Episode 01 MP4
         run: npm run render -- --codec=h264
       - name: Upload MP4
