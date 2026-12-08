@@ -128,10 +128,7 @@ export const DimensiKecilEpisode01:React.FC=()=>{
    </g>
   </svg>
   {f<720&&<div style={{position:'absolute',top:120,left:45,right:45,textAlign:'center',color:'white',font:'900 48px Arial',textShadow:'0 5px 18px #06132c'}}>DIMENSI KECIL <span style={{color:'#8df3ee'}}>• 01</span></div>}
-  <div style={{position:'absolute',left:48,right:48,bottom:145,opacity:capIn*capOut,background:'rgba(4,20,39,.82)',border:'2px solid rgba(139,240,236,.7)',borderRadius:28,padding:'24px 28px',textAlign:'center',boxShadow:'0 10px 40px rgba(0,0,0,.3)'}}>
-   <div style={{font:'900 24px Arial',letterSpacing:3,color:current.who==='PLANET'?'#ffca7b':'#79f0e8',marginBottom:12}}>{current.who}</div>
-   <div style={{font:'700 34px Arial',lineHeight:1.25,color:'#fff',textShadow:'0 2px 8px #000'}}>{current.line}</div>
-  </div>
+  {/* Subtitles are intentionally withheld until phrase-level timings are verified against the original voice recording. */}
   {f>=3330&&<div style={{position:'absolute',top:760,left:0,right:0,textAlign:'center',font:'900 72px Arial',color:'#fff',textShadow:'0 5px 25px #001'}}><div style={{fontSize:34,letterSpacing:9,color:'#8af1e9'}}>SERIAL ANTOLOGI</div>DIMENSI KECIL</div>}
   <div style={{position:'absolute',bottom:48,left:55,right:55,height:7,background:'rgba(255,255,255,.25)',borderRadius:9}}><div style={{height:'100%',width:`${f/3579*100}%`,background:'#80f1e9',borderRadius:9}}/></div>
  </AbsoluteFill>;
