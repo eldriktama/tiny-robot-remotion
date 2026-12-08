@@ -1,54 +1,41 @@
-# Tiny Robot Discovers Earth — Remotion 2.5D Edition
+# DIMENSI KECIL — Episode 01
 
-A 10-second vertical animated short rendered with Remotion on GitHub Actions. It can be operated from Android Chrome; no local computer installation is required.
+Remotion project for the vertical animated pilot, **“Planet yang Tidak Ada di Peta.”**
 
-## Delivery
-
+## Master format
 - 1080 × 1920 (9:16)
-- 30 fps, 300 frames, 10 seconds
-- MP4 / H.264
-- Synthetic stereo soundtrack with frame-timed Foley cues
-- No paid visual assets or paid AI generation required
+- 30 fps
+- 3,580 frames / approximately 119.33 seconds
+- H.264 MP4
+- Recorded dialogue: `public/episode01-voice.wav`
+- Generated original music and procedural SFX: `public/episode01-soundtrack.wav`
 
-## Visual approach (important)
+The recorded voice performance is the timing master. Do not shorten it to fit an earlier animatic.
 
-This revision uses a **2.5D layered SVG puppet animation** inspired by the visual direction of style 30, “Cartoon 3D Pixar”. It is **not actual 3D rendering** and does not claim ray tracing, true physically based 3D geometry, subsurface scattering, or full cloth/hair simulation. Within the free Remotion workflow, it approximates depth through layered planes, gradients, rim highlights, soft shadows, parallax, articulated joints, and frame-by-frame acting.
+## Current visual implementation
+The project uses handcrafted layered SVG / 2.5D puppet animation in Remotion. The latest visual pass adds distinct cockpit and alien-surface staging, layered terrain, glowing flora, floating rock details, scan/approach atmosphere and additional TIKO acting poses. This is not full 3D rendering.
 
-The robot's identity is kept consistent by one reusable character rig. Its head, torso, arms, hands, legs, eyes, antenna and feet are animated as connected parts. The scene is not a still image with camera movement.
-
-## Story beats
-
-| Time | Frames | Shot/action |
-|---|---:|---|
-| 0.0–2.4s | 0–71 | Robot wakes in orbit; eyes blink, antenna lights, Earth grows in view. |
-| 2.4–5.0s | 72–149 | Robot reaches for the landing control; clouds and cockpit light move in layered depth. |
-| 5.0–7.5s | 150–224 | Robot lands; body absorbs the impact with a settle and dust burst, then begins walking. |
-| 7.5–10.0s | 225–299 | Robot waves; butterfly flutters toward its hand; drifting pollen and meadow elements add secondary motion. |
-
-## Motion-first checks
-
-- Primary actions: awakening/look to Earth, reach, landing/weight settle, walk, wave.
-- Secondary actions: eye blink, antenna sway, arm follow-through, leg counter-swing, grass movement, dust, pollen, butterfly wingbeats.
-- VFX and Foley are tied to explicit master-timeline frame numbers in production/PIPELINE_NOTES.md.
-- Character rig is reused across all shots to avoid design drift.
+## Production files
+- `src/DimensiKecilEpisode01.tsx` — episode composition, character rig, environment and scene animation.
+- `src/Root.tsx` — Remotion composition registration.
+- `production/EPISODE-01-DIRECTORS-CUT.md` — shot direction, acting, sound and quality gates.
+- `production/DIMENSI-KECIL-SEASON-1.md` — serial identity and character bible.
+- `production/PIPELINE_NOTES.md` — production pipeline notes.
+- `scripts/generate_soundtrack.py` — original procedural score and SFX generation.
 
 ## Render from Android
-
 1. Open [GitHub Actions](https://github.com/eldriktama/tiny-robot-remotion/actions/workflows/render.yml).
-2. Tap **Run workflow**.
-3. Open the completed run and download the **tiny-robot-earth-video** artifact.
-4. Extract the ZIP and play tiny-robot-earth.mp4.
+2. Tap **Run workflow** (or wait for the automatic run after a source update).
+3. Open the latest run named **Render DIMENSI KECIL Episode 01**.
+4. Wait until all steps finish successfully.
+5. Download the `dimensi-kecil-episode-01` artifact and extract the MP4.
 
-The workflow installs dependencies, generates the WAV soundtrack, runs TypeScript validation, renders the MP4 and uploads it as an artifact.
-
-## Local commands (optional)
-
-~~~bash
+## Local commands
+```bash
 npm install
 npm run typecheck
 npm run render
-~~~
+```
 
-## Limitations
-
-This is a handcrafted vector/puppet 2.5D implementation. It cannot match the true 3D feature-film style described in the source skill, especially true volumetric geometry, ray-traced reflections, subsurface scattering, or physically simulated fabric/hair. The chosen compromise keeps the render free and browser-independent while materially improving character acting and scene motion.
+## Approval status
+A successful automated render confirms compilation and export only. It does not by itself certify story-to-visual sync, dialogue/subtitle accuracy, character acting, sound balance or final phone playback. Episode 01 is approved only after the full export passes the quality gates in the Director's Cut document.
