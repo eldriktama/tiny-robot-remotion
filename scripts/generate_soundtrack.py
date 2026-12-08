@@ -1,12 +1,13 @@
-"""Generate a 30-second original synthetic score and synced sound effects for Episode 01."""
+"""Generate a 119.34-second original score and synced sound effects for Episode 01."""
 import math, os, struct, wave
 RATE=44100
-DURATION=30.0
+DURATION=119.34
 os.makedirs("public",exist_ok=True)
 # All cue positions are frame-locked to the 30 fps Remotion timeline.
 CUES=[
- (0.0,"ping"),(4.0,"whoosh"),(9.0,"pulse"),(15.0,"riser"),
- (18.0,"impact"),(21.0,"voicebed"),(26.0,"sting"),(29.0,"chime")
+ (3.0,"ping"),(12.0,"whoosh"),(24.0,"pulse"),(39.0,"ping"),
+ (55.0,"whoosh"),(70.0,"pulse"),(74.0,"riser"),(77.0,"impact"),
+ (84.0,"voicebed"),(98.0,"sting"),(112.0,"chime")
 ]
 def envelope(t,d,a=.01,decay=3):
  if t<0 or t>=d:return 0.0
@@ -41,14 +42,14 @@ with wave.open("public/episode01-soundtrack.wav","wb") as out:
   motif=math.sin(2*math.pi*freq*t)*.065*min(1,phase*9)*max(0,1-phase)**.35
   pad=math.sin(2*math.pi*(freq/2)*t)*.035
   tension=.0
-  if 14.5<t<21.5:tension=math.sin(2*math.pi*(90+(t-15)*35)*t)*.035
+  if 72.0<t<84.0:tension=math.sin(2*math.pi*(90+(t-15)*35)*t)*.035
   music=motif+pad+tension
   effect=0.0
   for start,kind in CUES:
    age=t-start
    if 0<=age<2.5:effect+=fx(kind,age)
   # Duck score briefly at the reveal impact and final sting.
-  duck=.55 if 18<=t<18.35 or 26<=t<26.2 else 1.0
+  duck=.38 if 76.8<=t<77.4 or 83.5<=t<85.0 else 1.0
   left=max(-.85,min(.85,music*duck+effect))
   right=max(-.85,min(.85,music*duck+effect*.94))
   block.extend(struct.pack("<hh",int(left*32767),int(right*32767)))
