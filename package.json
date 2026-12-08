@@ -1,11 +1,11 @@
 {
-  "name": "tiny-robot-discovers-earth",
-  "version": "2.0.0",
+  "name": "dimensi-kecil-animation",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "studio": "remotion studio src/index.ts",
     "typecheck": "tsc --noEmit",
-    "render": "remotion render src/index.ts TinyRobotEarth out/tiny-robot-earth.mp4"
+    "render": "remotion render src/index.ts DimensiKecilEpisode01 out/dimensi-kecil-episode-01.mp4"
   },
   "dependencies": {
     "@remotion/cli": "4.0.544",
