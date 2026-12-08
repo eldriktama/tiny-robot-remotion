@@ -1,0 +1,53 @@
+name: Build Episode 01 Visual Review Sheet
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  contact-sheet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Verify rendered episode
+        run: |
+          test -s hasilrender/episode-01.mp4
+          ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 hasilrender/episode-01.mp4
+
+      - name: Generate 24-frame contact sheet
+        run: |
+          mkdir -p production/review
+          ffmpeg -hide_banner -loglevel error -i hasilrender/episode-01.mp4 \
+            -vf "fps=1/5,scale=270:480:force_original_aspect_ratio=decrease,pad=270:480:(ow-iw)/2:(oh-ih)/2,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='%{pts\\:hms}':x=10:y=10:fontsize=18:fontcolor=white:box=1:boxcolor=black@0.75:boxborderw=6,tile=4x6" \
+            -frames:v 1 -q:v 3 production/review/episode-01-contact-sheet.jpg
+          test -s production/review/episode-01-contact-sheet.jpg
+
+      - name: Save contact sheet to repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add production/review/episode-01-contact-sheet.jpg
+          if git diff --cached --quiet; then
+            echo "Contact sheet unchanged."
+          else
+            git commit -m "Add Episode 01 visual review contact sheet"
+            git push
+          fi
+
+      - name: Upload contact sheet artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: episode-01-visual-review
+          path: production/review/episode-01-contact-sheet.jpg
+          if-no-files-found: error
+          retention-days: 14
