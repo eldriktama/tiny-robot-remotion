@@ -115,8 +115,8 @@ export const DimensiKecilEpisode01:React.FC=()=>{
      <rect x="65" y="380" width="300" height="180" rx="22" fill="#082947" stroke="#65dfe9" strokeWidth="4" opacity=".75"/>
      <path d="M100 430 H320 M100 470 H280 M100 510 H300" stroke="#58d9e6" strokeWidth="5" opacity=".5"/>
      <circle cx={190+Math.sin(f*.1)*15} cy="470" r="8" fill="#ffd16b"/>
-     <path d={`M65 ${380+(f%360)*.5} H365`} stroke="url(#scan)" strokeWidth="10" opacity={scanPulse?.8:.2}/>
-     <circle cx="215" cy="470" r={42+Math.sin(f*.12)*5} fill="none" stroke="#6cf4ee" strokeWidth="3" strokeDasharray="12 10" opacity={scanPulse?.8:.25}/>
+     <path d={`M65 ${380+(f%360)*.5} H365`} stroke="url(#scan)" strokeWidth="10" opacity={scanPulse ? .8 : .2}/>
+     <circle cx="215" cy="470" r={42+Math.sin(f*.12)*5} fill="none" stroke="#6cf4ee" strokeWidth="3" strokeDasharray="12 10" opacity={scanPulse ? .8 : .25}/>
     </g>}
     {scene<7&&<g transform={`translate(${S(f,0,2100,820,610)} ${S(f,0,2100,720,790)}) scale(${S(f,0,2100,.58,1)})`}><Planet f={f} eye={false}/></g>}
     {eyeReveal&&<g><Planet f={f} eye={true}/><ellipse cx="550" cy="805" rx={300+Math.sin(f*.08)*10} ry={310+Math.cos(f*.08)*8} fill="none" stroke="#9af8ff" strokeWidth="5" opacity={.35+.2*Math.sin(f*.1)}/></g>}
@@ -133,6 +133,6 @@ export const DimensiKecilEpisode01:React.FC=()=>{
    <div style={{font:'700 34px Arial',lineHeight:1.25,color:'#fff',textShadow:'0 2px 8px #000'}}>{current.line}</div>
   </div>
   {f>=3330&&<div style={{position:'absolute',top:760,left:0,right:0,textAlign:'center',font:'900 72px Arial',color:'#fff',textShadow:'0 5px 25px #001'}}><div style={{fontSize:34,letterSpacing:9,color:'#8af1e9'}}>SERIAL ANTOLOGI</div>DIMENSI KECIL</div>}
-  <div style={{position:'absolute',bottom:48,left:55,right:55,height:7,background:'rgba(255,255,255,.25)',borderRadius:9}}><div style={{height:'100%',width={`${f/3579*100}%`},background:'#80f1e9',borderRadius:9}}/></div>
+  <div style={{position:'absolute',bottom:48,left:55,right:55,height:7,background:'rgba(255,255,255,.25)',borderRadius:9}}><div style={{height:'100%',width:`${f/3579*100}%`,background:'#80f1e9',borderRadius:9}}/></div>
  </AbsoluteFill>;
 };
