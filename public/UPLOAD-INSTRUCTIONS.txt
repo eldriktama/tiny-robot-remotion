@@ -1,0 +1,3 @@
+Upload the user's recorded Episode 01 dialogue into this folder as exactly: episode01-voice.wav
+
+Keep the original WAV audio. The GitHub Actions workflow will automatically validate, render, and upload the final MP4 artifact after this file is committed to main.
