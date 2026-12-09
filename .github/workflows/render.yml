@@ -2,7 +2,7 @@ name: Render DIMENSI KECIL Episode 01
 
 on:
   push:
-    branches: [main]
+    branches: [main, episode01-directors-cut]
     paths:
       - 'public/episode01-voice.wav'
       - 'src/**'
