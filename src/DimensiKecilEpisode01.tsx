@@ -142,6 +142,26 @@ const captions=[
 export const DimensiKecilEpisode01:React.FC=()=>{
  const f=useCurrentFrame();
  const scene=f<360?0:f<720?1:f<1050?2:f<1410?3:f<1770?4:f<2130?5:f<2490?6:f<2850?7:f<3210?8:9;
+ // Ten authored camera setups: establish, inserts, character close-ups, reveal and scale pull-back.
+ const cameraShots=[
+  {x:540,y:960,z:.91,r:0},    // wide cockpit / establish
+  {x:215,y:470,z:1.42,r:-1.2},// map insert
+  {x:390,y:1030,z:1.28,r:1.0},// TIKO reaction close-up
+  {x:550,y:790,z:1.12,r:0},   // planet approach
+  {x:420,y:1080,z:1.16,r:-.8},// medium character investigation
+  {x:550,y:790,z:1.30,r:0},   // surface pulse
+  {x:550,y:790,z:1.68,r:1.4}, // extreme eye reveal
+  {x:550,y:790,z:1.34,r:0},   // planet speaks
+  {x:400,y:1060,z:1.38,r:-1}, // TIKO payoff close-up
+  {x:540,y:960,z:.84,r:0},    // final scale pull-back
+ ][scene];
+ const shotStarts=[0,360,720,1050,1410,1770,2130,2490,2850,3210];
+ const shotEnds=[360,720,1050,1410,1770,2130,2490,2850,3210,3580];
+ const shotProgress=C(f,shotStarts[scene],shotEnds[scene]);
+ const camZoom=cameraShots.z+shotProgress*.055;
+ const camX=540-cameraShots.x*camZoom;
+ const camY=960-cameraShots.y*camZoom;
+ const camRoll=cameraShots.r*(.25+.75*shotProgress);
  const opacity=interpolate(f,[0,10,3570,3579],[0,1,1,0],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
  const tikoX=scene<2?S(f,0,719,260,390):scene<4?S(f,720,1409,390,490):scene<6?450:scene<8?S(f,2130,2849,450,380):S(f,2850,3579,380,470);
  const tikoY=scene<2?1090+Math.sin(f*.1)*22:scene<4?1080:scene<6?1120:scene<8?1120:1100;
@@ -165,6 +185,7 @@ export const DimensiKecilEpisode01:React.FC=()=>{
    </defs>
    <rect width="1080" height="1920" fill="url(#space)"/>
    <g transform={`translate(${shake} 0)`}>
+    <g transform={`translate(${camX} ${camY}) scale(${camZoom}) rotate(${camRoll} ${cameraShots.x} ${cameraShots.y})`}>
     <Environment f={f} scene={scene}/><Starfield f={f}/>
     <g opacity={scene<3?1:.35} transform={`translate(${Math.sin(f*.012)*22} ${Math.cos(f*.009)*14})`}>
      {Array.from({length:7},(_,i)=><ellipse key={i} cx={160+i*150} cy={330+(i%3)*95} rx={95+i%3*24} ry={38+i%2*22} fill="#5bd8e8" opacity={.035+i%3*.018} filter="url(#glow)"/>)}
@@ -183,6 +204,7 @@ export const DimensiKecilEpisode01:React.FC=()=>{
     <Tiko f={f} x={tikoX} y={tikoY} scale={scene<2?.9:1} pose={pose}/>
     {scene===6&&<g opacity={C(f,2160,2230)}><path d="M400 1000 L330 930 M520 1000 L590 930" stroke="#fff3c4" strokeWidth="8" strokeLinecap="round"/></g>}
     {scene>=7&&<g>{Array.from({length:22},(_,i)=><circle key={i} cx={(i*181+f*1.7)%1080} cy={(i*113+f*.9)%1920} r={2+i%4} fill="#bffaff" opacity=".5"/>)}</g>}
+    </g>
    </g>
   </svg>
   {f<720&&<div style={{position:'absolute',top:120,left:45,right:45,textAlign:'center',color:'white',font:'900 48px Arial',textShadow:'0 5px 18px #06132c'}}>DIMENSI KECIL <span style={{color:'#8df3ee'}}>• 01</span></div>}
