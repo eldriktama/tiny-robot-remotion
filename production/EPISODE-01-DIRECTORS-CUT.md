@@ -26,6 +26,25 @@ The shot sequence below is a direction map, not a claim that the old render alre
 9. **Reaction / payoff** — TIKO close-up, then a scale-revealing two-shot. Give the sarcastic line room to land; use a small gesture, eye movement and settle.
 10. **End beat** — Cinematic pull-back, planet blink, clean title reveal and short musical resolve. Hold the title long enough to read on a phone.
 
+## Current rebuild shot map (provisional timing)
+
+The active Remotion rebuild now has ten authored camera setups. The ranges below describe the current 119.34-second composition, not verified word-level sync; final boundaries still need listening review against the WAV.
+
+| Time | Shot design | Camera / acting intent |
+|---|---|---|
+| 00:00–00:12 | Cockpit and unknown-space establish | Wide framing, slow push; establish TIKO and the navigation environment. |
+| 00:12–00:24 | Navigation-map insert | Tight map framing, slight roll; make the anomaly the visual focus. |
+| 00:24–00:35 | TIKO reaction close-up | Close character framing; eye movement and curious head angle carry the beat. |
+| 00:35–00:47 | Uncharted planet approach | Planet-focused medium-wide; keep the approach readable against the environment. |
+| 00:47–00:59 | Investigation medium shot | Reframe toward TIKO; hold gestures and scan behavior long enough to read. |
+| 00:59–01:11 | Surface pulse / pre-reveal | Planet-centered push; scan rings and surface pulse build anticipation. |
+| 01:11–01:23 | Eye reveal extreme close-up | Strong push and restrained roll; impact shake and particles support the reveal. |
+| 01:23–01:35 | Planet speaks | Hold on the eye/planet; let the voice and environmental response lead. |
+| 01:35–01:47 | TIKO reaction payoff | Close-up on TIKO; nervous recoil and held expression for the joke. |
+| 01:47–01:59 | Scale reveal and series end | Pull back to re-establish scale, then clean title hold. |
+
+Camera movement is now authored per shot rather than one continuous generic framing. The preview engine dependencies remain isolated from the deterministic Remotion render path.
+
 ## Character acting requirements
 Every spoken beat receives an intentional acting choice. Use anticipation, key pose and follow-through rather than constant bobbing. Animate eye direction, blink, head/torso tilt, arm gesture, weight shift, recoil and settle. Use secondary motion on antenna and satchel where the rig supports it. Do not claim phoneme-perfect lip sync unless mouth/visor animation is actually synchronized to the recorded phonemes.
 

@@ -2,6 +2,13 @@ name: Render DIMENSI KECIL Episode 01
 
 on:
   push:
+    branches: [main, animation-engine-integration]
+    paths:
+      - 'public/episode01-voice.wav'
+      - 'src/**'
+      - 'scripts/**'
+      - '.github/workflows/render.yml'
+  pull_request:
     branches: [main]
     paths:
       - 'public/episode01-voice.wav'
