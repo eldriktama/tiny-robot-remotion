@@ -3,7 +3,35 @@ import {AbsoluteFill, Audio, Easing, interpolate, staticFile, useCurrentFrame} f
 
 const C=(f:number,a:number,b:number)=>interpolate(f,[a,b],[0,1],{extrapolateLeft:'clamp',extrapolateRight:'clamp',easing:Easing.out(Easing.cubic)});
 const S=(f:number,a:number,b:number,x:number,y:number)=>interpolate(f,[a,b],[x,y],{extrapolateLeft:'clamp',extrapolateRight:'clamp',easing:Easing.inOut(Easing.cubic)});
+
 const pulse=(f:number,n:number)=>Math.sin(f*2*Math.PI/n);
+
+// Director's Cut camera plan: each cut changes framing and point of attention.
+// Coordinates refer to the 1080x1920 stage; zooms are deliberately restrained
+// so the 2.5D artwork remains readable rather than pretending to be full 3D.
+const cameraShots=[
+ {a:0,b:180,z:.78,x:540,y:960},       // extreme wide: establish cockpit and scale
+ {a:180,b:360,z:1.18,x:210,y:470},    // insert: unknown map signal
+ {a:360,b:540,z:1.34,x:280,y:1000},   // TIKO close-up
+ {a:540,b:720,z:.92,x:540,y:930},     // medium: TIKO and cockpit
+ {a:720,b:900,z:1.12,x:810,y:760},    // planet reveal insert
+ {a:900,b:1080,z:1.42,x:280,y:1000}, // reaction close-up
+ {a:1080,b:1260,z:.82,x:540,y:960},  // over-the-shoulder scale
+ {a:1260,b:1440,z:1.08,x:810,y:760}, // planet approach
+ {a:1440,b:1620,z:1.26,x:280,y:1000},// medium close-up TIKO
+ {a:1620,b:1800,z:.92,x:540,y:960},  // wide alien landscape
+ {a:1800,b:1980,z:1.18,x:810,y:790}, // scan/ground detail
+ {a:1980,b:2160,z:1.38,x:280,y:1000},// tension close-up
+ {a:2160,b:2310,z:1.58,x:550,y:800}, // extreme close-up eye reveal
+ {a:2310,b:2490,z:1.3,x:280,y:1000}, // snap reaction
+ {a:2490,b:2670,z:1.26,x:550,y:800}, // planet speaks
+ {a:2670,b:2850,z:1.25,x:280,y:1000},// TIKO listening
+ {a:2850,b:3030,z:1.12,x:280,y:1000},// comedy close-up
+ {a:3030,b:3210,z:.82,x:540,y:960},  // scale-revealing two-shot
+ {a:3210,b:3390,z:.76,x:540,y:960},  // cinematic pull-back
+ {a:3390,b:3580,z:.9,x:540,y:960},   // end title hold
+];
+
 
 const Tiko:React.FC<{f:number;x:number;y:number;scale?:number;pose:string}> = ({f,x,y,scale=1,pose})=>{
  const blink=(f%137<5 || (f+17)%191<4);
@@ -152,6 +180,10 @@ export const DimensiKecilEpisode01:React.FC=()=>{
  const scanPulse=scene>=3&&scene<=5;
  const impact=f>=2220&&f<2260;
  const shake=impact?Math.sin(f*2.4)*9:0;
+ const shot=cameraShots.find(s=>f>=s.a&&f<s.b)??cameraShots[cameraShots.length-1];
+ const cameraScale=S(f,shot.a,Math.min(shot.a+14,shot.b),shot.z*.96,shot.z);
+ const cameraX=540-cameraScale*shot.x;
+ const cameraY=960-cameraScale*shot.y;
  return <AbsoluteFill style={{background:'#07152e',opacity,overflow:'hidden'}}>
   <Audio src={staticFile('episode01-voice.wav')} volume={1}/>
   <Audio src={staticFile('episode01-soundtrack.wav')} volume={0.48}/>
@@ -164,7 +196,7 @@ export const DimensiKecilEpisode01:React.FC=()=>{
     <linearGradient id="scan" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#78f5ef" stopOpacity="0"/><stop offset=".5" stopColor="#78f5ef" stopOpacity=".7"/><stop offset="1" stopColor="#78f5ef" stopOpacity="0"/></linearGradient>
    </defs>
    <rect width="1080" height="1920" fill="url(#space)"/>
-   <g transform={`translate(${shake} 0)`}>
+   <g transform={`translate(${cameraX+shake} ${cameraY}) scale(${cameraScale})`}>
     <Environment f={f} scene={scene}/><Starfield f={f}/>
     <g opacity={scene<3?1:.35} transform={`translate(${Math.sin(f*.012)*22} ${Math.cos(f*.009)*14})`}>
      {Array.from({length:7},(_,i)=><ellipse key={i} cx={160+i*150} cy={330+(i%3)*95} rx={95+i%3*24} ry={38+i%2*22} fill="#5bd8e8" opacity={.035+i%3*.018} filter="url(#glow)"/>)}
