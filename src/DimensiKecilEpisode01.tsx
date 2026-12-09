@@ -52,7 +52,7 @@ const Tiko:React.FC<{f:number;x:number;y:number;scale?:number;pose:string}> = ({
 const Planet:React.FC<{f:number;eye:boolean}> = ({f,eye})=>{
  const lid=eye?C(f,2220,2310):0;
  return <g transform="translate(550 790)">
-  <circle r="305" fill="#75eaff" opacity=".18" filter="url(#glow)"/>
+  <circle r="305" fill="url(#planetGlow)" opacity=".62" filter="url(#softGlow)"/>
   <circle r="270" fill="url(#planet)" stroke="#b7f4ff" strokeWidth="8"/>
   <path d="M-210 -90 l70 -80 92 18 40 55 -50 62 -90 2 -36 60 -65 -25Z M35 -210 l112 32 42 76 -52 60 -64 -9 -36 -72Z M-5 40 l98 -55 100 43 28 92 -78 85 -90 -35 -42 -75Z" fill="#56c88a"/>
   <path d="M-230 135 Q-70 40 70 110 T250 130" stroke="#d7fff0" strokeWidth="15" fill="none" opacity=".35"/>
@@ -179,8 +179,8 @@ export const DimensiKecilEpisode01:React.FC=()=>{
    <defs>
     <linearGradient id="space" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#06132c"/><stop offset=".65" stopColor="#123d65"/><stop offset="1" stopColor="#386f89"/></linearGradient>
     <linearGradient id="planet" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#8af1f2"/><stop offset=".5" stopColor="#2389c2"/><stop offset="1" stopColor="#092c69"/></linearGradient>
-    <radialGradient id="glow"><stop stopColor="#85f5ff" stopOpacity=".7"/><stop offset="1" stopColor="#85f5ff" stopOpacity="0"/></radialGradient>
-    <filter id="glow"><feGaussianBlur stdDeviation="22"/></filter>
+    <radialGradient id="planetGlow"><stop stopColor="#85f5ff" stopOpacity=".7"/><stop offset="1" stopColor="#85f5ff" stopOpacity="0"/></radialGradient>
+    <filter id="softGlow"><feGaussianBlur stdDeviation="22"/></filter>
     <linearGradient id="scan" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#78f5ef" stopOpacity="0"/><stop offset=".5" stopColor="#78f5ef" stopOpacity=".7"/><stop offset="1" stopColor="#78f5ef" stopOpacity="0"/></linearGradient>
    </defs>
    <rect width="1080" height="1920" fill="url(#space)"/>
@@ -188,7 +188,7 @@ export const DimensiKecilEpisode01:React.FC=()=>{
     <g transform={`translate(${camX} ${camY}) scale(${camZoom}) rotate(${camRoll} ${cameraShots.x} ${cameraShots.y})`}>
     <Environment f={f} scene={scene}/><Starfield f={f}/>
     <g opacity={scene<3?1:.35} transform={`translate(${Math.sin(f*.012)*22} ${Math.cos(f*.009)*14})`}>
-     {Array.from({length:7},(_,i)=><ellipse key={i} cx={160+i*150} cy={330+(i%3)*95} rx={95+i%3*24} ry={38+i%2*22} fill="#5bd8e8" opacity={.035+i%3*.018} filter="url(#glow)"/>)}
+     {Array.from({length:7},(_,i)=><ellipse key={i} cx={160+i*150} cy={330+(i%3)*95} rx={95+i%3*24} ry={38+i%2*22} fill="#5bd8e8" opacity={.035+i%3*.018} filter="url(#softGlow)"/>)}
     </g>
     {scene<6&&<g opacity={scene<2?1:.55}>
      <rect x="65" y="380" width="300" height="180" rx="22" fill="#082947" stroke="#65dfe9" strokeWidth="4" opacity=".75"/>
