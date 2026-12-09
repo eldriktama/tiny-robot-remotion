@@ -174,7 +174,7 @@ export const DimensiKecilEpisode01:React.FC=()=>{
  const shake=impact?Math.sin(f*2.4)*9:0;
  return <AbsoluteFill style={{background:'#07152e',opacity,overflow:'hidden'}}>
   <Audio src={staticFile('episode01-voice.wav')} volume={1}/>
-  <Audio src={staticFile('episode01-soundtrack.wav')} volume={0.48}/>
+  <Audio src={staticFile('episode01-soundtrack.wav')} volume={0.20}/>
   <svg width="100%" height="100%" viewBox="0 0 1080 1920" style={{position:'absolute',inset:0}}>
    <defs>
     <linearGradient id="space" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#06132c"/><stop offset=".65" stopColor="#123d65"/><stop offset="1" stopColor="#386f89"/></linearGradient>
