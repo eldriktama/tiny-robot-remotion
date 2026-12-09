@@ -34,45 +34,42 @@ const cameraShots=[
 
 
 const Tiko:React.FC<{f:number;x:number;y:number;scale?:number;pose:string}> = ({f,x,y,scale=1,pose})=>{
- const blink=(f%137<5 || (f+17)%191<4);
- const shock=pose==='shock', curious=pose==='curious', nervous=pose==='nervous', walk=pose==='walk', scan=pose==='scan', brace=pose==='brace', point=pose==='point';
- const bob=walk?Math.abs(pulse(f,12))*9:brace?Math.sin(f*.28)*10:scan?Math.sin(f*.18)*3:Math.sin(f*.12)*5;
- const arm=shock?-48:curious?-28:nervous?34:scan?-62:brace?52:point?-72:walk?Math.sin(f*.52)*24:-8;
- const eyeH=blink?3:shock?23:curious?18:nervous?12:15;
- const gaze=curious?7:point?12:scan?-9:0;
- return <g transform={`translate(${x} ${y+bob}) scale(${scale})`}>
-  <ellipse cx="0" cy="250" rx="96" ry="18" fill="#10253a" opacity=".24"/>
-  <g transform={`rotate(${walk?pulse(f,12)*3:shock?-7:0} 0 90)`}>
-   <path d="M-42 150 L-52 211" stroke="#9db7c2" strokeWidth="28" strokeLinecap="round"/>
-   <path d="M42 150 L52 211" stroke="#9db7c2" strokeWidth="28" strokeLinecap="round"/>
-   <g transform={`rotate(${walk?pulse(f,12)*25:0} -48 205)`}>
-    <rect x="-78" y="192" width="58" height="65" rx="22" fill="#8daabd" stroke="#f2f6f5" strokeWidth="6"/>
-    <path d="M-80 245 Q-50 265 -19 245" stroke="#126d78" strokeWidth="9" fill="none"/>
+ const phase=f/30, walk=pose==='walk', shock=pose==='shock', curious=pose==='curious', nervous=pose==='nervous', scan=pose==='scan', brace=pose==='brace', point=pose==='point';
+ const step=phase*Math.PI*2*1.65, stride=walk?Math.sin(step):0, breathe=Math.sin(phase*2.4);
+ const hit=shock?Math.max(0,1-Math.abs((f%180)-18)/18):0, anticipation=shock?Math.max(0,1-Math.abs((f%180)-8)/8):0;
+ const bob=walk?Math.abs(stride)*10:brace?breathe*4:curious?Math.sin(phase*1.1)*5:breathe*3, squash=1+anticipation*.10-hit*.06;
+ const bodyTilt=walk?stride*5:shock?-8*hit:nervous?Math.sin(phase*3)*4:curious?-5:brace?3:Math.sin(phase*1.3)*1.5;
+ const headTilt=shock?-13*hit:curious?Math.sin(phase*1.4)*8:nervous?Math.sin(phase*3.4)*5:scan?-7:walk?-stride*4:Math.sin(phase*1.7)*2;
+ const headNod=walk?Math.abs(stride)*3:shock?hit*7:Math.sin(phase*2)*2, blink=(f%151<5||(f+47)%223<5||(shock&&f%89<4));
+ const eyeH=blink?2:shock?23:curious?18:nervous?12:15, gaze=curious?7:point?13:scan?-10:shock?-3:0;
+ const leftArm=point?-76:scan?-62:shock?-92:nervous?38:brace?48:walk?stride*42:-12+Math.sin(phase*1.5)*5;
+ const rightArm=shock?-88:walk?-stride*42:nervous?42:brace?55:curious?-22:12+Math.sin(phase*1.7+1)*5;
+ const leftLeg=walk?stride*34:shock?-10:0, rightLeg=walk?-stride*34:shock?12:0;
+ const antenna=Math.sin(phase*5.2)*5+(shock?hit*20:0)+(walk?Math.sin(step-1)*4:0), packSway=walk?stride*7:Math.sin(phase*1.8)*2;
+ const rootY=y+bob-anticipation*7+hit*3;
+ const hand=(side:number,angle:number)=><g transform={'rotate('+angle+' '+(side*72)+' 86)'}>
+  <path d={'M'+(side*72)+' 86 Q'+(side*105)+' 112 '+(side*92)+' 153'} stroke="#8daabd" strokeWidth="25" fill="none" strokeLinecap="round"/>
+  <path d={'M'+(side*92)+' 153 q'+(side*15)+' 2 '+(side*18)+' -10 M'+(side*92)+' 153 q'+(side*10)+' 12 '+(side*20)+' 9'} stroke="#ffbd59" strokeWidth="9" fill="none" strokeLinecap="round"/>
+  <circle cx={side*92} cy="153" r="15" fill="#ffb94f" stroke="#f9e4b7" strokeWidth="3"/>
+ </g>;
+ return <g transform={'translate('+x+' '+rootY+') scale('+scale+')'}>
+  <ellipse cx="0" cy="252" rx={walk?92+Math.abs(stride)*8:96} ry={walk?13+Math.abs(stride)*3:18} fill="#10253a" opacity=".25"/>
+  <g transform={'translate(0 '+(bob*.25)+') scale(1 '+squash+')'}>
+   <rect x="-48" y="135" width="96" height="37" rx="17" fill="#126d78" stroke="#d9eeee" strokeWidth="5"/>
+   <g transform={'rotate('+leftLeg+' -37 158)'}><path d="M-37 153 L-48 211" stroke="#a8c0ca" strokeWidth="26" strokeLinecap="round"/><rect x="-77" y="197" width="59" height="58" rx="21" fill="#8daabd" stroke="#eef6f4" strokeWidth="6"/><path d="M-76 245 Q-48 260 -20 245" stroke="#126d78" strokeWidth="8" fill="none"/></g>
+   <g transform={'rotate('+rightLeg+' 37 158)'}><path d="M37 153 L48 211" stroke="#a8c0ca" strokeWidth="26" strokeLinecap="round"/><rect x="18" y="197" width="59" height="58" rx="21" fill="#8daabd" stroke="#eef6f4" strokeWidth="6"/><path d="M20 245 Q48 260 76 245" stroke="#126d78" strokeWidth="8" fill="none"/></g>
+   <g transform={'translate(0 '+packSway+') rotate('+(bodyTilt*.45)+' 48 90)'}><rect x="35" y="55" width="58" height="113" rx="15" fill="#795039" stroke="#d4a16e" strokeWidth="6"/><path d="M44 84 H84 M44 116 H84" stroke="#e7b77e" strokeWidth="6" opacity=".8"/><rect x="53" y="137" width="23" height="18" rx="5" fill="#cf8c4e"/></g>
+   <g transform={'rotate('+bodyTilt+' 0 95)'}>
+    <rect x="-72" y="58" width="144" height="112" rx="38" fill="#f2f6f5" stroke="#8daabd" strokeWidth="7"/><path d="M-48 75 Q0 58 48 75" stroke="#fff" strokeWidth="8" fill="none" opacity=".8"/><rect x="-40" y="92" width="80" height="48" rx="16" fill="#126d78"/><circle cx="0" cy="116" r="15" fill="#53e8f0"/><path d="M-55 155 L-83 184" stroke="#126d78" strokeWidth="9"/>
+    {hand(-1,leftArm)}{hand(1,rightArm)}
    </g>
-   <g transform={`rotate(${walk?-pulse(f,12)*25:0} 48 205)`}>
-    <rect x="20" y="192" width="58" height="65" rx="22" fill="#8daabd" stroke="#f2f6f5" strokeWidth="6"/>
-    <path d="M20 245 Q50 265 80 245" stroke="#126d78" strokeWidth="9" fill="none"/>
+   <g transform={'translate(0 '+headNod+') rotate('+headTilt+' 0 -28)'}>
+    <rect x="-88" y="-105" width="176" height="160" rx="55" fill="#f2f6f5" stroke="#8daabd" strokeWidth="8"/><path d="M-59 -94 Q-20 -119 25 -98" stroke="#fff" strokeWidth="11" fill="none" strokeLinecap="round"/><rect x="-68" y="-78" width="136" height="93" rx="32" fill="#10243b" stroke="#126d78" strokeWidth="6"/>
+    <ellipse cx={-31+gaze} cy="-32" rx="16" ry={eyeH} fill="#53e8f0"/><ellipse cx={31+gaze} cy="-32" rx="16" ry={eyeH} fill="#53e8f0"/><circle cx={-36+gaze} cy="-40" r="5" fill="#fff"/><circle cx={26+gaze} cy="-40" r="5" fill="#fff"/>
+    {shock?<ellipse cx="0" cy="1" rx="13" ry="10" fill="#ffb94f"/>:nervous?<path d="M-17 1 Q0 -11 17 1" stroke="#53e8f0" strokeWidth="4" fill="none" strokeLinecap="round"/>:<path d="M-20 -2 Q0 12 20 -2" stroke="#53e8f0" strokeWidth="4" fill="none" strokeLinecap="round"/>}
+    <g transform={'rotate('+antenna+' 0 -105)'}><path d="M0 -105 Q-3 -126 4 -143" stroke="#8daabd" strokeWidth="9" strokeLinecap="round" fill="none"/><circle cx="6" cy="-151" r="13" fill="#ffb94f" stroke="#fff0c8" strokeWidth="4"/></g>
+    <path d="M-88 -40 Q-105 -25 -93 -5" stroke="#fff" strokeWidth="5" fill="none" opacity=".7"/>
    </g>
-   <rect x="-72" y="58" width="144" height="112" rx="38" fill="#f2f6f5" stroke="#8daabd" strokeWidth="7"/>
-   <path d="M-48 75 Q0 58 48 75" stroke="#fff" strokeWidth="8" fill="none" opacity=".8"/>
-   <rect x="-40" y="92" width="80" height="48" rx="16" fill="#126d78"/>
-   <circle cx="0" cy="116" r="15" fill="#53e8f0"/>
-   <path d="M-55 155 L-83 184" stroke="#126d78" strokeWidth="9"/>
-   <rect x="30" y="130" width="54" height="66" rx="12" fill="#8b5a3c" stroke="#d4a16e" strokeWidth="5"/>
-   <path d="M-72 88 Q-105 110 -93 153" stroke="#8daabd" strokeWidth="25" strokeLinecap="round" transform={`rotate(${arm} -72 88)`}/>
-   <circle cx="-93" cy="153" r="17" fill="#ffb94f" transform={`rotate(${arm} -72 88)`}/>
-   <path d="M72 88 Q104 118 91 156" stroke="#8daabd" strokeWidth="25" strokeLinecap="round" transform={`rotate(${shock?-75:walk?-arm:12} 72 88)`}/>
-   <circle cx="91" cy="156" r="17" fill="#ffb94f" transform={`rotate(${shock?-75:walk?-arm:12} 72 88)`}/>
-   <rect x="-88" y="-105" width="176" height="160" rx="55" fill="#f2f6f5" stroke="#8daabd" strokeWidth="8"/>
-   <path d="M-59 -94 Q-20 -119 25 -98" stroke="#fff" strokeWidth="11" fill="none" strokeLinecap="round"/>
-   <rect x="-68" y="-78" width="136" height="93" rx="32" fill="#10243b" stroke="#126d78" strokeWidth="6"/>
-   <ellipse cx={-31+gaze} cy="-32" rx="16" ry={eyeH} fill="#53e8f0"/>
-   <ellipse cx={31+gaze} cy="-32" rx="16" ry={eyeH} fill="#53e8f0"/>
-   <circle cx={-36+gaze} cy="-40" r="5" fill="#fff"/><circle cx={26+gaze} cy="-40" r="5" fill="#fff"/>
-   {shock?<ellipse cx="0" cy="1" rx="13" ry="9" fill="#ffb94f"/>:<path d={nervous?"M-17 1 Q0 -10 17 1":"M-20 -2 Q0 12 20 -2"} stroke="#53e8f0" strokeWidth="4" fill="none" strokeLinecap="round"/>}
-   <path d="M0 -105 L4 -143" stroke="#8daabd" strokeWidth="9" strokeLinecap="round"/>
-   <circle cx="6" cy="-151" r="13" fill="#ffb94f" stroke="#fff0c8" strokeWidth="4"/>
-   <path d="M-88 -40 Q-105 -25 -93 -5" stroke="#fff" strokeWidth="5" fill="none" opacity=".7"/>
   </g>
  </g>;
 };
