@@ -53,6 +53,10 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: robot-pemakan-rumput-30s
-          path: |\n            out/robot-pemakan-rumput-30s.mp4\n            out/metadata.txt\n            out/qa-contact-sheet.jpg\n            out/qa-report.txt
+          path: |
+            out/robot-pemakan-rumput-30s.mp4
+            out/metadata.txt
+            out/qa-contact-sheet.jpg
+            out/qa-report.txt
           if-no-files-found: error
           retention-days: 14
