@@ -1,0 +1,58 @@
+name: Render Robot Pemakan Rumput
+# Rebuild after cinematic camera and typography updates
+
+on:
+  push:
+    branches: [robot-pemakan-rumput]
+    paths:
+      - 'src/GrassEaterRobot.tsx'
+      - 'src/Root.tsx'
+      - 'scripts/generate_audio.py'
+      - '.github/workflows/render-grass-eater.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        run: npm install
+      - name: Generate original soundtrack and SFX
+        run: python scripts/generate_audio.py
+      - name: TypeScript validation
+        run: npm run typecheck
+      - name: Render vertical MP4
+        run: npx remotion render src/index.ts GrassEaterRobot out/robot-pemakan-rumput-30s.mp4 --codec=h264
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Verify export
+        run: |
+          test -s out/robot-pemakan-rumput-30s.mp4
+          mkdir -p out
+          ffprobe -v error -show_entries format=duration -show_entries stream=codec_type,codec_name,width,height,r_frame_rate -of default=noprint_wrappers=1 out/robot-pemakan-rumput-30s.mp4 | tee out/metadata.txt
+          ffprobe -v error -select_streams a:0 -show_entries stream=codec_name -of csv=p=0 out/robot-pemakan-rumput-30s.mp4 | grep -q .
+          grep -q 'width=1080' out/metadata.txt
+          grep -q 'height=1920' out/metadata.txt
+          grep -q 'r_frame_rate=30/1' out/metadata.txt
+          grep -q 'codec_type=audio' out/metadata.txt
+          ffmpeg -y -i out/robot-pemakan-rumput-30s.mp4 -vf "fps=1/2,scale=180:-1,tile=5x3" -frames:v 1 out/qa-contact-sheet.jpg
+          echo "PASS: video file exists, 1080x1920, 30 fps, audio stream present." > out/qa-report.txt
+      - name: Upload MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: robot-pemakan-rumput-30s
+          path: |\n            out/robot-pemakan-rumput-30s.mp4\n            out/metadata.txt\n            out/qa-contact-sheet.jpg\n            out/qa-report.txt
+          if-no-files-found: error
+          retention-days: 14
