@@ -7,6 +7,7 @@ on:
     paths:
       - 'src/GrassEaterRobot.tsx'
       - 'src/Root.tsx'
+      - 'scripts/generate_audio.py'
       - '.github/workflows/render-grass-eater.yml'
   workflow_dispatch:
 
@@ -26,6 +27,8 @@ jobs:
           node-version: 20
       - name: Install dependencies
         run: npm install
+      - name: Generate original soundtrack and SFX
+        run: python scripts/generate_audio.py
       - name: TypeScript validation
         run: npm run typecheck
       - name: Render vertical MP4
@@ -37,7 +40,8 @@ jobs:
       - name: Verify export
         run: |
           test -s out/robot-pemakan-rumput-30s.mp4
-          ffprobe -v error -show_entries format=duration -show_entries stream=width,height,r_frame_rate -of default=noprint_wrappers=1 out/robot-pemakan-rumput-30s.mp4
+          ffprobe -v error -show_entries format=duration -show_entries stream=codec_type,codec_name,width,height,r_frame_rate -of default=noprint_wrappers=1 out/robot-pemakan-rumput-30s.mp4
+          ffprobe -v error -select_streams a:0 -show_entries stream=codec_name -of csv=p=0 out/robot-pemakan-rumput-30s.mp4 | grep -q .
       - name: Upload MP4
         uses: actions/upload-artifact@v4
         with:
