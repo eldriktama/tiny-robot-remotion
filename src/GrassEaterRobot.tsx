@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Easing, interpolate, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Audio, Easing, interpolate, staticFile, useCurrentFrame} from 'remotion';
 
 const W = 1080;
 const H = 1920;
@@ -31,7 +31,7 @@ const Robot:React.FC<{f:number;x:number;y:number;scale?:number;chomp?:boolean;ha
   return <g transform={`translate(${x} ${y+bob}) scale(${scale})`}>
     <ellipse cx="0" cy="245" rx="190" ry="30" fill="#082a32" opacity=".2"/>
     {/* caterpillar tracks */}
-    <rect x="-174" y="145" width="348" height="108" rx="48" fill="#263c43" stroke="#9bb6ad" strokeWidth="9"/>
+    <rect x="-174" y="145" width="348" height="108" rx="48" fill="url(#trackMetal)" stroke="#9bb6ad" strokeWidth="9"/>
     <rect x="-157" y="159" width="314" height="79" rx="35" fill="#172b33"/>
     {Array.from({length:9},(_,i)=><g key={i} transform={`translate(${-126+i*31} 198)`}>
       <circle r="21" fill="#718a83" stroke="#c6d9c8" strokeWidth="5"/>
@@ -44,11 +44,11 @@ const Robot:React.FC<{f:number;x:number;y:number;scale?:number;chomp?:boolean;ha
     <circle cx="0" cy="143" r="25" fill="#f5a33d" stroke="#fff0c9" strokeWidth="7"/>
     <path d={`M-13 143 Q0 ${143+(chomp?25:13)} 13 143`} stroke="#6d431f" strokeWidth="5" fill="none"/>
     {/* body */}
-    <path d="M-145 105 Q-155 45 -112 5 Q-75 -28 0 -25 Q75 -28 112 5 Q155 45 145 105 L120 145 H-120Z" fill="#e9f4e9" stroke="#9fb7ac" strokeWidth="9"/>
+    <path d="M-145 105 Q-155 45 -112 5 Q-75 -28 0 -25 Q75 -28 112 5 Q155 45 145 105 L120 145 H-120Z" fill="url(#robotBody)" stroke="#9fb7ac" strokeWidth="9"/>
     <path d="M-103 13 Q-65 -15 0 -12 Q65 -15 103 13" fill="none" stroke="#fff" strokeWidth="13" strokeLinecap="round"/>
     <rect x="-105" y="20" width="210" height="82" rx="36" fill="#15323a" stroke="#3b7770" strokeWidth="7"/>
-    <ellipse cx="-46" cy="58" rx="22" ry="24" fill="#80f1dd"/>
-    <ellipse cx="46" cy="58" rx="22" ry="24" fill="#80f1dd"/>
+    <ellipse cx="-46" cy="58" rx="34" ry="36" fill="url(#sensorGlow)"/><ellipse cx="-46" cy="58" rx="22" ry="24" fill="#80f1dd"/>
+    <ellipse cx="46" cy="58" rx="34" ry="36" fill="url(#sensorGlow)"/><ellipse cx="46" cy="58" rx="22" ry="24" fill="#80f1dd"/>
     <circle cx="-53" cy="48" r="7" fill="#fff"/><circle cx="39" cy="48" r="7" fill="#fff"/>
     <path d={happy?'M-28 82 Q0 103 28 82':`M-25 82 Q0 ${82+mouth} 25 82`} stroke="#80f1dd" strokeWidth="6" fill="none" strokeLinecap="round"/>
     {/* side arms / sensors */}
@@ -79,9 +79,9 @@ const SceneTitle:React.FC<{f:number;from:number;to:number;eyebrow:string;title:s
   const opacity=ease(f,from,from+16)*(1-ease(f,to-18,to));
   const y=interpolate(ease(f,from,from+22),[0,1],[45,0]);
   return <g opacity={opacity} transform={`translate(0 ${y})`}>
-    <text x="540" y="270" textAnchor="middle" fontSize="29" fontWeight="800" letterSpacing="9" fill="#a9edcf">{eyebrow}</text>
-    <text x="540" y="365" textAnchor="middle" fontSize={title.length>15?58:title.length>11?66:76} fontWeight="1000" letterSpacing="-1.5" fill="#f8ffe9" textLength={title.length>15?850:undefined} lengthAdjust="spacingAndGlyphs">{title}</text>
-    <text x="540" y="425" textAnchor="middle" fontSize={sub.length>32?25:29} fontWeight="600" fill="#b9d9c8" textLength={sub.length>32?850:undefined} lengthAdjust="spacingAndGlyphs">{sub}</text>
+    <text x="540" y="235" textAnchor="middle" fontSize="27" fontWeight="800" letterSpacing="9" fill="#a9edcf">{eyebrow}</text>
+    <text x="540" y="330" textAnchor="middle" fontSize={title.length>15?54:title.length>11?62:70} fontWeight="1000" letterSpacing="-1.5" fill="#f8ffe9" textLength={title.length>15?850:undefined} lengthAdjust="spacingAndGlyphs">{title}</text>
+    <text x="540" y="390" textAnchor="middle" fontSize={sub.length>32?23:26} fontWeight="600" fill="#b9d9c8" textLength={sub.length>32?850:undefined} lengthAdjust="spacingAndGlyphs">{sub}</text>
   </g>;
 };
 
@@ -111,7 +111,7 @@ export const GrassEaterRobot:React.FC = () => {
         <radialGradient id="sun"><stop stopColor="#fff3b4" stopOpacity=".9"/><stop offset="1" stopColor="#fff3b4" stopOpacity="0"/></radialGradient>
         <filter id="soft"><feGaussianBlur stdDeviation="24"/></filter>
         <filter id="robotShadow" x="-40%" y="-40%" width="180%" height="190%"><feGaussianBlur in="SourceAlpha" stdDeviation="18" result="blur"/><feOffset dy="22" result="offset"/><feComponentTransfer><feFuncA type="linear" slope=".34"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-        <linearGradient id="lensShade" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#071c26" stopOpacity=".24"/><stop offset=".35" stopColor="#071c26" stopOpacity="0"/><stop offset="1" stopColor="#071c26" stopOpacity=".2"/></linearGradient>
+        <linearGradient id="lensShade" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#071c26" stopOpacity=".24"/><stop offset=".35" stopColor="#071c26" stopOpacity="0"/><stop offset="1" stopColor="#071c26" stopOpacity=".2"/></linearGradient><linearGradient id="robotBody" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#ffffff"/><stop offset=".38" stopColor="#e8f4e9"/><stop offset="1" stopColor="#9fb9ad"/></linearGradient><linearGradient id="trackMetal" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#526d70"/><stop offset=".5" stopColor="#1b3037"/><stop offset="1" stopColor="#101f27"/></linearGradient><radialGradient id="sensorGlow"><stop stopColor="#bafff1" stopOpacity=".9"/><stop offset="1" stopColor="#6cebd2" stopOpacity="0"/></radialGradient>
       </defs>
       <g transform={cameraTransform}>
       <rect width="1080" height="1920" fill="url(#sky)"/>
@@ -155,17 +155,17 @@ export const GrassEaterRobot:React.FC = () => {
       <SceneTitle f={f} from={510} to={685} eyebrow="MODE OTOMATIS" title="POTONG RAPI" sub="Jalan sendiri, hasilnya presisi."/>
       <SceneTitle f={f} from={690} to={805} eyebrow="HASILNYA" title="HALAMAN AUTO CAKEP" sub="Rumput rapi, waktumu kembali."/>
       <g opacity={ease(f,810,840)*(1-ease(f,895,899))}>
-        <text x="540" y="285" textAnchor="middle" fill="#bdf0c8" fontSize="28" fontWeight="900" letterSpacing="10">MOW-BOT PRESENTS</text>
-        <text x="540" y="440" textAnchor="middle" fill="#f7ffe7" fontSize="82" fontWeight="1000" textLength="850" lengthAdjust="spacingAndGlyphs">MAKAN RUMPUT.</text>
-        <text x="540" y="535" textAnchor="middle" fill="#f7ffe7" fontSize="82" fontWeight="1000" textLength="850" lengthAdjust="spacingAndGlyphs">BUKAN WAKTU.</text>
-        <rect x="290" y="600" width="500" height="70" rx="35" fill="#ffbd57"/>
-        <text x="540" y="646" textAnchor="middle" fill="#28483e" fontSize="25" fontWeight="1000" letterSpacing="2">MOW-BOT 01 • SMART LAWN</text>
-        <text x="540" y="1760" textAnchor="middle" fill="#f7ffe7" fontSize="22" fontWeight="700" letterSpacing="1.5" textLength="900" lengthAdjust="spacingAndGlyphs">LEBIH BANYAK SANTAI. LEBIH SEDIKIT POTONG RUMPUT.</text>
+        <text x="540" y="235" textAnchor="middle" fill="#bdf0c8" fontSize="28" fontWeight="900" letterSpacing="10">MOW-BOT PRESENTS</text>
+        <text x="540" y="365" textAnchor="middle" fill="#f7ffe7" fontSize="82" fontWeight="1000" textLength="850" lengthAdjust="spacingAndGlyphs">MAKAN RUMPUT.</text>
+        <text x="540" y="455" textAnchor="middle" fill="#f7ffe7" fontSize="82" fontWeight="1000" textLength="850" lengthAdjust="spacingAndGlyphs">BUKAN WAKTU.</text>
+        <rect x="290" y="525" width="500" height="70" rx="35" fill="#ffbd57"/>
+        <text x="540" y="571" textAnchor="middle" fill="#28483e" fontSize="25" fontWeight="1000" letterSpacing="2">MOW-BOT 01 • SMART LAWN</text>
+        <text x="540" y="1650" textAnchor="middle" fill="#f7ffe7" fontSize="22" fontWeight="700" letterSpacing="1.5" textLength="900" lengthAdjust="spacingAndGlyphs">LEBIH BANYAK SANTAI. LEBIH SEDIKIT POTONG RUMPUT.</text>
       </g>
-      <g opacity={ease(f,0,25)}><text x="540" y="1840" textAnchor="middle" fill="#e8f4d7" fontSize="22" fontWeight="800" letterSpacing="6">ROBOTIC LAWN CARE • 2026</text></g>
+      <g opacity={ease(f,0,25)}><text x="540" y="1710" textAnchor="middle" fill="#e8f4d7" fontSize="22" fontWeight="800" letterSpacing="6">ROBOTIC LAWN CARE • 2026</text></g>
     </svg>
-    <AbsoluteFill style={{pointerEvents:'none',opacity:.15,backgroundImage:'radial-gradient(rgba(255,255,255,.4) .8px, transparent .8px)',backgroundSize:'9px 9px',mixBlendMode:'soft-light'}}/>
-    <div style={{position:'absolute',left:64,right:64,bottom:55,height:7,background:'rgba(245,255,225,.25)',borderRadius:8}}>
+    <svg width="100%" height="100%" viewBox="0 0 1080 1920" style={{position:"absolute",pointerEvents:"none",filter:"blur(10px)",opacity:.32}}><g transform={"translate("+(-((f*2.2)%180))+" 0)"}>{Array.from({length:9},(_,i)=><path key={i} d={"M"+(i*150-40)+" 1920 Q"+(i*150+15)+" 1780 "+(i*150+65)+" 1690 Q"+(i*150+95)+" 1840 "+(i*150+130)+" 1920Z"} fill={i%2?"#1b7048":"#73bd54"}/>)}</g></svg>\n    <Audio src={staticFile("mowbot-soundtrack.wav")} volume={0.82}/>\n    <AbsoluteFill style={{pointerEvents:'none',opacity:.15,backgroundImage:'radial-gradient(rgba(255,255,255,.4) .8px, transparent .8px)',backgroundSize:'9px 9px',mixBlendMode:'soft-light'}}/>
+    <div style={{position:'absolute',left:64,right:64,bottom:110,height:7,background:'rgba(245,255,225,.25)',borderRadius:8}}>
       <div style={{height:'100%',width:`${f/899*100}%`,background:'#ffe29b',borderRadius:8}}/>
     </div>
   </AbsoluteFill>;
