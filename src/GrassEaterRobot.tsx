@@ -80,8 +80,8 @@ const SceneTitle:React.FC<{f:number;from:number;to:number;eyebrow:string;title:s
   const y=interpolate(ease(f,from,from+22),[0,1],[45,0]);
   return <g opacity={opacity} transform={`translate(0 ${y})`}>
     <text x="540" y="270" textAnchor="middle" fontSize="29" fontWeight="800" letterSpacing="9" fill="#a9edcf">{eyebrow}</text>
-    <text x="540" y="365" textAnchor="middle" fontSize="76" fontWeight="1000" letterSpacing="-2" fill="#f8ffe9">{title}</text>
-    <text x="540" y="425" textAnchor="middle" fontSize="31" fontWeight="600" fill="#b9d9c8">{sub}</text>
+    <text x="540" y="365" textAnchor="middle" fontSize={title.length>15?58:title.length>11?66:76} fontWeight="1000" letterSpacing="-1.5" fill="#f8ffe9" textLength={title.length>15?850:undefined} lengthAdjust="spacingAndGlyphs">{title}</text>
+    <text x="540" y="425" textAnchor="middle" fontSize={sub.length>32?25:29} fontWeight="600" fill="#b9d9c8" textLength={sub.length>32?850:undefined} lengthAdjust="spacingAndGlyphs">{sub}</text>
   </g>;
 };
 
@@ -92,6 +92,12 @@ export const GrassEaterRobot:React.FC = () => {
   const robotX=scene===0?move(f,30,130,1320,540):scene===1?move(f,150,250,540,540):scene===2?540:scene===3?move(f,510,675,540,860):scene===4?540:540;
   const robotScale=scene===0?1:scene===1?.92:scene===2?1.08:scene===3?1.05:scene===4?.95:1;
   const robotY=scene<2?1190:scene===2?1150:scene===3?1190:scene===4?1210:1150;
+  // Cinematic virtual camera: dolly-in, low-angle hero framing, tracking and overhead reveal.
+  const camZoom=scene===0?interpolate(f,[0,145],[1.02,1.12]):scene===1?interpolate(f,[150,295],[1.16,1.34]):scene===2?interpolate(f,[300,505],[1.30,1.12]):scene===3?interpolate(f,[510,690],[1.08,1.20]):scene===4?interpolate(f,[690,810],[1.05,1.14]):interpolate(f,[810,899],[1.10,1.02]);
+  const camX=scene===0?interpolate(f,[0,145],[-35,25]):scene===1?interpolate(f,[150,295],[20,-15]):scene===2?interpolate(f,[300,505],[-28,18]):scene===3?interpolate(f,[510,690],[35,-35]):scene===4?interpolate(f,[690,810],[-10,10]):0;
+  const camY=scene===1?interpolate(f,[150,295],[18,-20]):scene===2?interpolate(f,[300,505],[-20,35]):scene===3?interpolate(f,[510,690],[15,-18]):0;
+  const camRoll=scene===1?interpolate(f,[150,220,295],[-1.4,0,1.1]):scene===2?interpolate(f,[300,400,505],[1.2,0,-1.0]):0;
+  const cameraTransform=`translate(${540+camX} ${960+camY}) rotate(${camRoll}) scale(${camZoom}) translate(-540 -960)`;
   const chomp=scene===2 || (scene===3 && f<640);
   const cut=scene>=2;
   const lawnProgress=ease(f,510,690);
@@ -104,7 +110,10 @@ export const GrassEaterRobot:React.FC = () => {
         <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#80bf62"/><stop offset="1" stopColor="#2b8756"/></linearGradient>
         <radialGradient id="sun"><stop stopColor="#fff3b4" stopOpacity=".9"/><stop offset="1" stopColor="#fff3b4" stopOpacity="0"/></radialGradient>
         <filter id="soft"><feGaussianBlur stdDeviation="24"/></filter>
+        <filter id="robotShadow" x="-40%" y="-40%" width="180%" height="190%"><feGaussianBlur in="SourceAlpha" stdDeviation="18" result="blur"/><feOffset dy="22" result="offset"/><feComponentTransfer><feFuncA type="linear" slope=".34"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <linearGradient id="lensShade" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#071c26" stopOpacity=".24"/><stop offset=".35" stopColor="#071c26" stopOpacity="0"/><stop offset="1" stopColor="#071c26" stopOpacity=".2"/></linearGradient>
       </defs>
+      <g transform={cameraTransform}>
       <rect width="1080" height="1920" fill="url(#sky)"/>
       <circle cx="850" cy="540" r="300" fill="url(#sun)"/>
       <circle cx="850" cy="540" r="88" fill="#ffe8a1" opacity=".75"/>
@@ -129,13 +138,15 @@ export const GrassEaterRobot:React.FC = () => {
       <Sparkles f={f}/>
       {/* scene-specific robot spotlight */}
       {scene===2&&<g opacity={.5}><circle cx="540" cy="1170" r={300+Math.sin(f*.12)*14} fill="none" stroke="#e8ffc1" strokeWidth="5" strokeDasharray="12 22"/><path d={`M220 ${1110+Math.sin(f*.1)*20} H860`} stroke="#fff4c6" strokeWidth="5"/></g>}
-      <Robot f={f} x={robotX} y={robotY} scale={robotScale} chomp={chomp} happy={scene>=4}/>
-      {scene===1&&<g opacity={ease(f,175,200)}><circle cx="540" cy="1190" r="290" fill="none" stroke="#d7ff9e" strokeWidth="5" strokeDasharray="16 18"/><path d="M250 1190 H830 M540 900 V1470" stroke="#d7ff9e" strokeWidth="4" opacity=".65"/></g>}
+      <g filter="url(#robotShadow)"><Robot f={f} x={robotX} y={robotY} scale={robotScale} chomp={chomp} happy={scene>=4}/></g>
+      {scene===1&&<g opacity={ease(f,175,200)}><circle cx="540" cy="1190" r="290" fill="none" stroke="#d7ff9e" strokeWidth="5" strokeDasharray="16 18"/><path d={`M250 ${930+((f-175)*18)%520} H830`} stroke="#baffed" strokeWidth="8" opacity=".9"/><path d="M250 1190 H830 M540 900 V1470" stroke="#d7ff9e" strokeWidth="4" opacity=".45"/><circle cx="540" cy="1190" r="330" fill="none" stroke="#8cebd2" strokeWidth="2" opacity=".4"/></g>}
       {scene===3&&<g opacity={ease(f,520,540)}><path d="M130 1460 Q540 1380 950 1460" fill="none" stroke="#f3ffd4" strokeWidth="8" strokeDasharray="18 18"/><text x="540" y="1570" textAnchor="middle" fill="#fff6ce" fontSize="28" fontWeight="800" letterSpacing="6">AUTO-MOW MODE</text></g>}
       {scene===4&&<g opacity={ease(f,690,720)}><path d="M140 1500 Q540 1430 940 1500" stroke="#e9ffd1" strokeWidth="7" fill="none"/><path d="M170 1570 H910" stroke="#e9ffd1" strokeWidth="4" strokeDasharray="12 16" opacity=".6"/></g>}
-      <rect width="1080" height="1920" fill="#092d31" opacity={vignette*.18}/>
+      </g>
+      <rect width="1080" height="1920" fill="#092d31" opacity={vignette*.22}/>
       {/* framing */}
-      <path d="M44 80 H155 M44 80 V190 M1036 80 H925 M1036 80 V190" stroke="#e9f5cf" strokeWidth="5" opacity=".55" fill="none"/>
+      <rect width="1080" height="1920" fill="url(#lensShade)" pointerEvents="none"/>
+      <path d="M44 80 H155 M44 80 V190 M1036 80 H925 M1036 80 V190" stroke="#e9f5cf" strokeWidth="5" opacity=".38" fill="none"/>
     </svg>
     <svg width="100%" height="100%" viewBox="0 0 1080 1920" style={{position:'absolute',inset:0}}>
       <SceneTitle f={f} from={0} to={145} eyebrow="KENALAN DULU" title="RUMPUT LIAR?" sub="Tenang. Ada yang siap melahapnya."/>
@@ -145,11 +156,11 @@ export const GrassEaterRobot:React.FC = () => {
       <SceneTitle f={f} from={690} to={805} eyebrow="HASILNYA" title="HALAMAN AUTO CAKEP" sub="Rumput rapi, waktumu kembali."/>
       <g opacity={ease(f,810,840)*(1-ease(f,895,899))}>
         <text x="540" y="285" textAnchor="middle" fill="#bdf0c8" fontSize="28" fontWeight="900" letterSpacing="10">MOW-BOT PRESENTS</text>
-        <text x="540" y="440" textAnchor="middle" fill="#f7ffe7" fontSize="92" fontWeight="1000">MAKAN RUMPUT.</text>
-        <text x="540" y="545" textAnchor="middle" fill="#f7ffe7" fontSize="92" fontWeight="1000">BUKAN WAKTU.</text>
-        <rect x="260" y="620" width="560" height="76" rx="38" fill="#ffbd57"/>
-        <text x="540" y="670" textAnchor="middle" fill="#28483e" fontSize="30" fontWeight="1000" letterSpacing="4">MOW-BOT 01 • SMART LAWN</text>
-        <text x="540" y="1780" textAnchor="middle" fill="#f7ffe7" fontSize="26" fontWeight="700" letterSpacing="4">LEBIH BANYAK SANTAI. LEBIH SEDIKIT POTONG RUMPUT.</text>
+        <text x="540" y="440" textAnchor="middle" fill="#f7ffe7" fontSize="82" fontWeight="1000" textLength="850" lengthAdjust="spacingAndGlyphs">MAKAN RUMPUT.</text>
+        <text x="540" y="535" textAnchor="middle" fill="#f7ffe7" fontSize="82" fontWeight="1000" textLength="850" lengthAdjust="spacingAndGlyphs">BUKAN WAKTU.</text>
+        <rect x="290" y="600" width="500" height="70" rx="35" fill="#ffbd57"/>
+        <text x="540" y="646" textAnchor="middle" fill="#28483e" fontSize="25" fontWeight="1000" letterSpacing="2">MOW-BOT 01 • SMART LAWN</text>
+        <text x="540" y="1760" textAnchor="middle" fill="#f7ffe7" fontSize="22" fontWeight="700" letterSpacing="1.5" textLength="900" lengthAdjust="spacingAndGlyphs">LEBIH BANYAK SANTAI. LEBIH SEDIKIT POTONG RUMPUT.</text>
       </g>
       <g opacity={ease(f,0,25)}><text x="540" y="1840" textAnchor="middle" fill="#e8f4d7" fontSize="22" fontWeight="800" letterSpacing="6">ROBOTIC LAWN CARE • 2026</text></g>
     </svg>
